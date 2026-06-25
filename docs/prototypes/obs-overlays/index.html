@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OBS Overlays - Inmaculada Concepcion de Maria</title>
+    <link rel="stylesheet" href="./overlay.css" />
+  </head>
+  <body>
+    <main id="app" class="overlay-shell" data-scene="welcome">
+      <section class="scene scene-full scene-welcome obs-welcome-v2" data-scene-panel="welcome" aria-label="Bienvenida">
+        <div class="paper-bg"></div>
+        <img class="church-bg" src="./assets/parroquia-bg.png" alt="" />
+        <div class="corner-ribbons" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="blue-swoosh" aria-hidden="true">
+          <span class="swoosh-main"></span>
+          <span class="swoosh-depth"></span>
+        </div>
+
+        <div class="marian-figure" aria-hidden="true">
+          <img src="./assets/maria-inmaculada-transparent.png" alt="" />
+        </div>
+
+        <div class="broadcast-message">
+          <h1>¡BIENVENIDOS!</h1>
+          <div class="start-soon">
+            <span class="live-dot"></span>
+            <strong>EN BREVE COMENZAMOS</strong>
+          </div>
+          <div class="platform-row" aria-label="Plataformas">
+            <img class="youtube-live-asset" src="./assets/badge-youtube-transparent.png" alt="YouTube" />
+            <img class="facebook-live-asset" src="./assets/badge-facebook-live-transparent.png" alt="Facebook Live" />
+          </div>
+          <div class="parish-logo-lockup">
+            <img src="./assets/logo-parroquia.png" alt="Inmaculada Concepcion de Maria, Ciudad Arce" />
+          </div>
+        </div>
+      </section>
+
+      <section class="scene scene-full scene-adoration" data-scene-panel="adoration" aria-label="Adoracion">
+        <div class="split-photo media-adoration">
+          <div class="monstrance">
+            <span class="host"></span>
+            <span class="stem"></span>
+          </div>
+        </div>
+        <div class="curve-stack curve-right"></div>
+        <div class="content-panel">
+          <p class="eyebrow">Todos los jueves</p>
+          <h1>Jueves de<br />Adoracion<br />Eucaristica</h1>
+          <span class="rule"></span>
+          <p class="time">De 9:00 a.m. a<br />6:00 p.m.</p>
+          <footer>Parroquia Inmaculada Concepcion de Maria | Ciudad Arce</footer>
+        </div>
+      </section>
+
+      <section class="scene scene-full scene-schedule" data-scene-panel="schedule" aria-label="Horario de Misas">
+        <div class="split-photo media-nave"></div>
+        <div class="curve-stack curve-right"></div>
+        <div class="schedule-panel">
+          <h1>Horario<br />de Misas</h1>
+          <strong class="year">2025</strong>
+          <div class="schedule-list">
+            <h2>Lunes a Viernes</h2>
+            <p>7:00 a.m. <em>Solo presencial</em></p>
+            <p>8:00 a.m. <em>Solo presencial</em></p>
+            <p>6:30 p.m. <em>Presencial y transmitida</em></p>
+            <p>7:30 p.m. <em>Solo presencial</em></p>
+            <h2>Sabado</h2>
+            <p>7:30 a.m. <em>Solo presencial</em></p>
+            <p>6:30 p.m. <em>Presencial y transmitida</em></p>
+            <p>8:00 p.m. <em>Solo presencial</em></p>
+            <h2>Domingo</h2>
+            <p>7:30 a.m. <em>Solo presencial</em></p>
+            <p>9:30 a.m. <em>Solo presencial</em></p>
+            <p>11:30 a.m. <em>Solo presencial</em></p>
+            <p>6:30 p.m. <em>Solo presencial</em></p>
+            <p>8:00 p.m. <em>Presencial y transmitida</em></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene scene-full scene-office" data-scene-panel="office" aria-label="Despacho Parroquial">
+        <div class="split-photo media-exterior"></div>
+        <div class="curve-stack curve-right"></div>
+        <div class="office-panel">
+          <h1>Despacho<br />Parroquial</h1>
+          <h2>Lunes a Viernes</h2>
+          <p>9:00 a.m. a 1:00 p.m.<br />3:00 p.m. a 7:00 p.m.</p>
+          <h2>Sabado</h2>
+          <p>9:00 a.m. a 12:00 m.</p>
+          <h2>Contacto Secretaria</h2>
+          <p class="phone">932 886 164</p>
+          <div class="office-brand">
+            <span class="mini-seal"></span>
+            <strong>Inmaculada Concepcion de Maria</strong>
+            <small>Ciudad Arce, La Libertad</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene scene-lower-third" data-scene-panel="lower-third" aria-label="Lower third">
+        <div class="lower-third-card">
+          <span class="accent-rail"></span>
+          <div>
+            <p id="lowerRole">Celebrante</p>
+            <h1 id="lowerName">Pbro. Nombre Apellido</h1>
+            <small>Santa Misa en vivo | Inmaculada Concepcion de Maria</small>
+          </div>
+          <div class="brand-chip">
+            <span class="mini-seal"></span>
+            <strong>ICM</strong>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="./overlay.js"></script>
+  </body>
+</html>

@@ -1,0 +1,7 @@
+/* The parish design system (ds.css) owns the global reset and tokens.
+   Here we only bind the next/font families to ds.css's type variables,
+   so ds.css can stay verbatim from the original prototype. */
+:root {
+  --display: var(--font-display), Georgia, "Times New Roman", serif;
+  --sans: var(--font-sans), system-ui, -apple-system, sans-serif;
+}

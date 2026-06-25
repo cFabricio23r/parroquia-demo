@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Acerquemos la parroquia a cada hogar · Inmaculada Concepción de María</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy-deep:#04122A; --navy:#09203E; --blue:#134C92; --blue-700:#0F3D75;
+  --sky:#1F95C7; --sky-light:#61C2E6; --bg-soft:#F4FBFF; --blue-soft:#DFF4FC;
+  --ink:#0F1726; --muted:#64748B; --border:#D9E7F5; --amber:#E88F21; --amber-soft:#FBE6CC; --gold:#E8B45A;
+  --blue-tint:#EAF3FB; --line-soft:#E9F1F9; --logo-field:#DCEAF5; --edge:rgba(255,255,255,.12);
+  --display:"Newsreader",Georgia,serif; --sans:"Hanken Grotesk",system-ui,sans-serif;
+}
+*{ box-sizing:border-box; margin:0; padding:0; }
+deck-stage:not(:defined){ visibility:hidden; }
+body{ font-family:var(--sans); color:var(--ink); background:#0a1424; }
+.serif{ font-family:var(--display); font-weight:500; }
+.it{ font-style:italic; }
+
+section{ width:1920px; height:1080px; position:relative; overflow:hidden; background:var(--bg-soft); color:var(--ink); }
+.pad{ position:absolute; inset:0; padding:90px 110px; display:flex; flex-direction:column; }
+
+.eyebrow{ display:inline-flex; align-items:center; gap:13px; font-size:22px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--blue); }
+.eyebrow .dot{ width:11px; height:11px; border-radius:50%; background:var(--amber); }
+.pagenum{ position:absolute; right:60px; bottom:46px; font-size:19px; color:var(--muted); font-weight:600; }
+h1.title{ font-family:var(--display); font-weight:500; letter-spacing:-.015em; line-height:1.0; }
+h2.head{ font-family:var(--display); font-weight:500; letter-spacing:-.012em; line-height:1.04; }
+
+.logo-plate{ background:var(--logo-field); border-radius:26px; padding:30px 40px; box-shadow:0 30px 70px -28px rgba(5,23,51,.6); }
+.logo-plate img{ display:block; width:100%; }
+
+.dark{ background:
+  radial-gradient(58% 52% at 50% -10%, rgba(232,180,90,.11) 0%, transparent 46%),
+  radial-gradient(70% 60% at 14% 0%, #1a4a82 0%, transparent 55%),
+  radial-gradient(80% 70% at 100% 100%, rgba(31,149,199,.18) 0%, transparent 52%),
+  linear-gradient(180deg, #07193a 0%, var(--navy-deep) 62%, #030d20 100%); color:#fff; }
+.dark .eyebrow{ color:var(--gold); }
+.dark .pagenum{ color:#7f97b8; }
+.dots-bg{ position:absolute; inset:0; opacity:.5; background-image:radial-gradient(rgba(97,194,230,.14) 1.5px, transparent 1.6px); background-size:36px 36px; pointer-events:none; }
+/* atmosphere helpers */
+.wm{ position:absolute; pointer-events:none; opacity:.05; }
+.wm svg{ width:100%; height:auto; display:block; }
+.halo{ position:absolute; border-radius:50%; pointer-events:none; background:radial-gradient(50% 50% at 50% 50%, rgba(232,180,90,.22) 0%, rgba(97,194,230,.07) 42%, transparent 70%); filter:blur(6px); }
+.gold-rule{ height:2px; background:linear-gradient(90deg, var(--gold), transparent); }
+.eyebrow.g .dot{ background:var(--gold); }
+
+/* browser */
+.browser{ border-radius:16px; overflow:hidden; background:#fff; border:1px solid var(--border); box-shadow:0 44px 90px -42px rgba(5,23,51,.55); }
+.dark .browser{ box-shadow:0 44px 90px -42px rgba(0,0,0,.6); }
+.browser .bar{ height:44px; background:#E9F1FA; display:flex; align-items:center; gap:9px; padding:0 18px; border-bottom:1px solid var(--border); }
+.browser .bar .b-dot{ width:12px; height:12px; border-radius:50%; }
+.browser .url{ margin-left:12px; height:26px; flex:1; background:#fff; border:1px solid var(--border); border-radius:8px; display:flex; align-items:center; gap:9px; padding:0 14px; font-size:14px; color:var(--muted); font-weight:500; }
+.browser .url svg{ width:13px; height:13px; color:var(--sky); }
+.browser img{ width:100%; display:block; }
+
+.phone-shot{ filter:drop-shadow(0 40px 60px rgba(0,0,0,.55)); }
+.phone-shot img{ width:100%; display:block; }
+
+figure.shot{ display:flex; flex-direction:column; min-width:0; }
+figure.shot figcaption{ margin-top:20px; }
+figure.shot figcaption b{ font-family:var(--display); font-weight:600; font-size:28px; display:block; line-height:1.1; }
+figure.shot figcaption span{ font-size:19px; color:var(--muted); line-height:1.4; display:block; margin-top:3px; }
+.dark figure.shot figcaption b{ color:#fff; }
+.dark figure.shot figcaption span{ color:#9fb6d6; }
+
+.chk{ display:flex; align-items:flex-start; gap:18px; font-size:26px; font-weight:600; line-height:1.4; }
+.chk .ic{ width:40px; height:40px; border-radius:11px; background:var(--blue-tint); display:grid; place-items:center; flex:none; margin-top:2px; }
+.dark .chk .ic{ background:rgba(97,194,230,.18); }
+.chk .ic svg{ width:22px; height:22px; }
+.steplbl{ font-size:23px; font-weight:700; color:var(--blue); letter-spacing:.02em; }
+.dark .steplbl{ color:var(--sky-light); }
+</style>
+</head>
+<body>
+
+<deck-stage width="1920" height="1080">
+
+  <!-- ============ 1 · PORTADA ============ -->
+  <section class="dark" data-label="Portada">
+    <div class="dots-bg"></div>
+    <div class="wm" style="right:-70px; bottom:-90px; width:560px"><svg viewBox="0 0 200 220" fill="none"><g fill="#9fc4e8"><path d="M100 8 78 30v26c-13 4-24 12-24 12v140h46V8Z" opacity=".9"/><path d="M100 8 122 30v26c13 4 24 12 24 12v140h-46V8Z" opacity=".65"/></g><path d="M100 0v22M88 11h24" stroke="#9fc4e8" stroke-width="4" stroke-linecap="round"/></svg></div>
+    <div class="pad" style="flex-direction:row; align-items:center; gap:96px">
+      <div style="flex:1">
+        <span class="eyebrow g"><span class="dot"></span> Inmaculada Concepción de María · Ciudad Arce</span>
+        <h1 class="title" style="font-size:118px; margin:32px 0 0; color:#fff">Acerquemos<br>nuestra parroquia<br>a <span class="it" style="color:var(--gold)">cada hogar</span></h1>
+        <div class="gold-rule" style="width:150px; margin:34px 0 0"></div>
+        <p style="font-size:30px; color:#c4d6ee; margin-top:30px; max-width:34ch; line-height:1.5">Un sitio web y una app para conectar con la comunidad — y para que nuestra radio llegue a muchos más.</p>
+      </div>
+      <div style="flex:none; position:relative; display:grid; place-items:center">
+        <span class="halo" style="width:680px; height:680px"></span>
+        <div class="logo-plate" style="width:500px; position:relative">
+          <img src="app/assets/logo-full.png" alt="Inmaculada Concepción de María, Ciudad Arce">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2 · LA NECESIDAD ============ -->
+  <section data-label="Hoy">
+    <div class="pad">
+      <span class="eyebrow"><span class="dot"></span> Empecemos por lo que ya vivimos</span>
+      <h2 class="head" style="font-size:78px; margin:24px 0 14px; max-width:24ch">Nuestra comunidad ya vive en el <span class="it" style="color:var(--blue)">teléfono</span></h2>
+      <p style="font-size:27px; color:var(--muted); max-width:74ch; line-height:1.5">Cada día los feligreses buscan en su celular a qué hora es la misa, cuándo es el bautizo o qué se celebró el domingo. Pero esa información está dispersa.</p>
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:30px; margin-top:54px; flex:1; align-content:center">
+        <div style="background:#fff; border:1px solid var(--border); border-radius:24px; padding:44px; box-shadow:0 30px 60px -42px rgba(5,23,51,.4)"><div style="font-family:var(--display); font-size:54px; color:var(--blue); line-height:1.02">“¿A qué hora<br>era la misa?”</div><p style="font-size:23px; color:var(--muted); margin-top:22px; line-height:1.5">Preguntan una y otra vez lo mismo, porque no hay un lugar fijo donde mirarlo.</p></div>
+        <div style="background:#fff; border:1px solid var(--border); border-radius:24px; padding:44px; box-shadow:0 30px 60px -42px rgba(5,23,51,.4)"><div style="font-family:var(--display); font-size:54px; color:var(--blue); line-height:1.02">Todo en<br>Facebook</div><p style="font-size:23px; color:var(--muted); margin-top:22px; line-height:1.5">Los avisos se pierden entre otras publicaciones, y quien no usa redes no se entera.</p></div>
+        <div style="background:#fff; border:1px solid var(--border); border-radius:24px; padding:44px; box-shadow:0 30px 60px -42px rgba(5,23,51,.4)"><div style="font-family:var(--display); font-size:54px; color:var(--blue); line-height:1.02">De boca<br>en boca</div><p style="font-size:23px; color:var(--muted); margin-top:22px; line-height:1.5">La información importante depende de que alguien la cuente, y muchos quedan fuera.</p></div>
+      </div>
+    </div>
+    <div class="pagenum">02</div>
+  </section>
+
+  <!-- ============ 3 · LA RADIO ============ -->
+  <section class="dark" data-label="La radio">
+    <div class="dots-bg"></div>
+    <div class="pad" style="flex-direction:row; align-items:center; gap:84px">
+      <div style="flex:1">
+        <span class="eyebrow" style="color:var(--sky-light)"><span class="dot"></span> El corazón de esta propuesta</span>
+        <h2 class="head" style="font-size:76px; margin:24px 0 26px; color:#fff">Nuestra radio<br>merece <span class="it" style="color:var(--sky-light)">ser escuchada</span></h2>
+        <p style="font-size:27px; color:#c4d6ee; line-height:1.55; max-width:46ch; margin-bottom:32px">Ya tenemos una radio parroquial. Pero hoy llega solo a quienes alcanzan a sintonizarla — una pequeña parte de la comunidad.</p>
+        <div style="display:flex; flex-direction:column; gap:22px">
+          <div class="chk"><span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M16 8 7 11M5 11h2v7H5a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2z" stroke="var(--sky-light)" stroke-width="1.8" stroke-linejoin="round"/><circle cx="17" cy="14.5" r="3.5" stroke="var(--sky-light)" stroke-width="1.8"/></svg></span><span style="color:#fff">Con la app, la radio va en el bolsillo de cada feligrés</span></div>
+          <div class="chk"><span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z" stroke="var(--sky-light)" stroke-width="1.8"/><circle cx="12" cy="10" r="2.4" stroke="var(--sky-light)" stroke-width="1.8"/></svg></span><span style="color:#fff">En casa, en el trabajo, en el campo o de viaje — a un toque</span></div>
+          <div class="chk"><span class="ic"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="var(--sky-light)" stroke-width="1.8"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" stroke="var(--sky-light)" stroke-width="1.8"/></svg></span><span style="color:#fff">Incluso a los hermanos que viven fuera del país</span></div>
+        </div>
+      </div>
+      <div style="flex:none; display:flex; flex-direction:column; align-items:center">
+        <div class="phone-shot" style="width:300px"><img src="deck-assets/full-radio-crop.jpg" alt="Radio en la app"></div>
+        <div style="margin-top:26px; background:var(--amber); color:#fff; font-size:23px; font-weight:700; padding:15px 32px; border-radius:999px">Una voz que se multiplica</div>
+      </div>
+    </div>
+    <div class="pagenum">03</div>
+  </section>
+
+  <!-- ============ 4 · LA PROPUESTA ============ -->
+  <section data-label="La propuesta">
+    <div class="pad" style="justify-content:center">
+      <span class="eyebrow"><span class="dot"></span> La propuesta, en pocas palabras</span>
+      <h2 class="head" style="font-size:82px; margin:24px 0 16px; max-width:24ch">Una <span class="it" style="color:var(--blue)">casa digital</span> para la parroquia</h2>
+      <p style="font-size:28px; color:var(--muted); max-width:66ch; line-height:1.5">Un sitio web y una aplicación que reúnen toda la vida parroquial en un solo lugar — sencillo, claro y siempre disponible.</p>
+      <div style="display:grid; grid-template-columns:repeat(5,1fr); gap:22px; margin-top:62px">
+        <div style="background:#fff; border:1px solid var(--border); border-radius:22px; padding:34px 24px; text-align:center"><div style="width:62px;height:62px;border-radius:16px;background:var(--blue-tint);display:grid;place-items:center;margin:0 auto 18px"><svg width="30" height="30" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="var(--blue)" stroke-width="1.8"/><path d="M12 7v5l3.5 2" stroke="var(--blue)" stroke-width="1.8" stroke-linecap="round"/></svg></div><b style="font-family:var(--display); font-weight:600; font-size:24px">Misa y horarios</b></div>
+        <div style="background:var(--navy); color:#fff; border-radius:22px; padding:34px 24px; text-align:center; box-shadow:0 26px 50px -30px rgba(5,23,51,.6)"><div style="width:62px;height:62px;border-radius:16px;background:var(--amber);display:grid;place-items:center;margin:0 auto 18px"><svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M16 8 7 11M5 11h2v7H5a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2z" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><circle cx="17" cy="14.5" r="3.5" stroke="#fff" stroke-width="1.8"/></svg></div><b style="font-family:var(--display); font-weight:600; font-size:24px">Radio en vivo</b></div>
+        <div style="background:#fff; border:1px solid var(--border); border-radius:22px; padding:34px 24px; text-align:center"><div style="width:62px;height:62px;border-radius:16px;background:var(--blue-tint);display:grid;place-items:center;margin:0 auto 18px"><svg width="30" height="30" viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="16" rx="2" stroke="var(--blue)" stroke-width="1.8"/><path d="M4 9h16M8 3v4M16 3v4" stroke="var(--blue)" stroke-width="1.8" stroke-linecap="round"/></svg></div><b style="font-family:var(--display); font-weight:600; font-size:24px">Eventos</b></div>
+        <div style="background:#fff; border:1px solid var(--border); border-radius:22px; padding:34px 24px; text-align:center"><div style="width:62px;height:62px;border-radius:16px;background:var(--blue-tint);display:grid;place-items:center;margin:0 auto 18px"><svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z" stroke="var(--blue)" stroke-width="1.8"/><circle cx="12" cy="10" r="2.4" stroke="var(--blue)" stroke-width="1.8"/></svg></div><b style="font-family:var(--display); font-weight:600; font-size:24px">Sectores</b></div>
+        <div style="background:#fff; border:1px solid var(--border); border-radius:22px; padding:34px 24px; text-align:center"><div style="width:62px;height:62px;border-radius:16px;background:var(--blue-tint);display:grid;place-items:center;margin:0 auto 18px"><svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M5 4h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" stroke="var(--blue)" stroke-width="1.8" stroke-linejoin="round"/></svg></div><b style="font-family:var(--display); font-weight:600; font-size:24px">Contacto</b></div>
+      </div>
+    </div>
+    <div class="pagenum">04</div>
+  </section>
+
+  <!-- ============ 5 · DIVIDER WEB ============ -->
+  <section class="dark" data-label="El sitio web">
+    <div class="dots-bg"></div>
+    <div class="wm" style="right:60px; top:50%; transform:translateY(-50%); width:440px"><svg viewBox="0 0 200 220" fill="none"><g fill="#9fc4e8"><path d="M100 8 78 30v26c-13 4-24 12-24 12v140h46V8Z" opacity=".9"/><path d="M100 8 122 30v26c13 4 24 12 24 12v140h-46V8Z" opacity=".65"/></g><path d="M100 0v22M88 11h24" stroke="#9fc4e8" stroke-width="4" stroke-linecap="round"/></svg></div>
+    <div class="pad" style="justify-content:center">
+      <span class="eyebrow g"><span class="dot"></span> Primera parte</span>
+      <h2 class="head" style="font-size:130px; margin:26px 0 0; color:#fff">El sitio web</h2>
+      <div class="gold-rule" style="width:140px; margin:26px 0 24px"></div>
+      <p style="font-size:30px; color:#c4d6ee; max-width:56ch; line-height:1.5">La casa de la parroquia en internet — para que cualquiera, desde cualquier lugar, encuentre lo que busca. Veamos sus ocho secciones.</p>
+    </div>
+    <div class="pagenum">05</div>
+  </section>
+
+  <!-- ============ 6 · WEB INICIO (grande) ============ -->
+  <section data-label="Web · Inicio">
+    <div class="pad" style="align-items:center">
+      <div style="display:flex; align-items:baseline; gap:20px; align-self:flex-start"><span class="steplbl">Sección 1 · Inicio</span><span style="font-size:23px; color:var(--muted)">La bienvenida de la parroquia: misa de hoy, radio en vivo y accesos rápidos.</span></div>
+      <div class="browser" style="width:1340px; margin-top:30px"><div class="bar"><span class="b-dot" style="background:#FF5F57"></span><span class="b-dot" style="background:#FEBC2E"></span><span class="b-dot" style="background:#28C840"></span><span class="url"><svg viewBox="0 0 24 24" fill="none"><path d="M5 11V8a7 7 0 0 1 14 0v3M4 11h16v9H4z" stroke="currentColor" stroke-width="1.8"/></svg> parroquiaciudadarce.org · inicio</span></div><img src="deck-assets/web-inicio.jpg" alt="Inicio"></div>
+    </div>
+    <div class="pagenum">06</div>
+  </section>
+
+  <!-- ============ 7 · WEB Horarios + Sectores ============ -->
+  <section data-label="Web · Horarios y Sectores">
+    <div class="pad">
+      <span class="eyebrow"><span class="dot"></span> El sitio web · secciones 2 y 3</span>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:56px; margin-top:32px; flex:1; align-content:center">
+        <figure class="shot"><div class="browser"><div class="bar"><span class="b-dot" style="background:#FF5F57"></span><span class="b-dot" style="background:#FEBC2E"></span><span class="b-dot" style="background:#28C840"></span></div><img src="deck-assets/web-horarios.jpg" alt="Horarios"></div><figcaption><b>Horarios y sacramentos</b><span>Todos los horarios de misa y la preparación de cada sacramento.</span></figcaption></figure>
+        <figure class="shot"><div class="browser"><div class="bar"><span class="b-dot" style="background:#FF5F57"></span><span class="b-dot" style="background:#FEBC2E"></span><span class="b-dot" style="background:#28C840"></span></div><img src="deck-assets/web-sectores.jpg" alt="Sectores"></div><figcaption><b>Sectores y ermitas</b><span>Cada comunidad, con su ubicación, su capilla y sus horarios.</span></figcaption></figure>
+      </div>
+    </div>
+    <div class="pagenum">07</div>
+  </section>
+
+  <!-- ============ 8 · WEB Eventos + Radio ============ -->
+  <section data-label="Web · Eventos y Radio">
+    <div class="pad">
+      <span class="eyebrow"><span class="dot"></span> El sitio web · secciones 4 y 5</span>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:56px; margin-top:32px; flex:1; align-content:center">
+        <figure class="shot"><div class="browser"><div class="bar"><span class="b-dot" style="background:#FF5F57"></span><span class="b-dot" style="background:#FEBC2E"></span><span class="b-dot" style="background:#28C840"></span></div><img src="deck-assets/web-eventos.jpg" alt="Eventos"></div><figcaption><b>Eventos</b><span>La agenda de la parroquia, siempre al día y al alcance de todos.</span></figcaption></figure>
+        <figure class="shot"><div class="browser"><div class="bar"><span class="b-dot" style="background:#FF5F57"></span><span class="b-dot" style="background:#FEBC2E"></span><span class="b-dot" style="background:#28C840"></span></div><img src="deck-assets/web-radio.jpg" alt="Radio"></div><figcaption><b>Radio parroquial</b><span>La radio en vivo en la web, con su programación diaria.</span></figcaption></figure>
+      </div>
+    </div>
+    <div class="pagenum">08</div>
+  </section>
+
+  <!-- ============ 9 · WEB Grupos + Noticias ============ -->
+  <section data-label="Web · Grupos y Noticias">
+    <div class="pad">
+      <span class="eyebrow"><span class="dot"></span> El sitio web · secciones 6 y 7</span>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:56px; margin-top:32px; flex:1; align-content:center">
+        <figure class="shot"><div class="browser"><div class="bar"><span class="b-dot" style="background:#FF5F57"></span><span class="b-dot" style="background:#FEBC2E"></span><span class="b-dot" style="background:#28C840"></span></div><img src="deck-assets/web-grupos.jpg" alt="Grupos"></div><figcaption><b>Grupos y ministerios</b><span>Dónde servir y participar en la vida parroquial.</span></figcaption></figure>
+        <figure class="shot"><div class="browser"><div class="bar"><span class="b-dot" style="background:#FF5F57"></span><span class="b-dot" style="background:#FEBC2E"></span><span class="b-dot" style="background:#28C840"></span></div><img src="deck-assets/web-noticias.jpg" alt="Noticias"></div><figcaption><b>Noticias y formación</b><span>Avisos oficiales y material católico para crecer en la fe.</span></figcaption></figure>
+      </div>
+    </div>
+    <div class="pagenum">09</div>
+  </section>
+
+  <!-- ============ 10 · WEB Contacto (grande) ============ -->
+  <section data-label="Web · Contacto">
+    <div class="pad" style="align-items:center">
+      <div style="display:flex; align-items:baseline; gap:20px; align-self:flex-start"><span class="steplbl">Sección 8 · Contacto</span><span style="font-size:23px; color:var(--muted)">Ubicación, horario de oficina y todos los canales oficiales en un solo lugar.</span></div>
+      <div class="browser" style="width:1340px; margin-top:30px"><div class="bar"><span class="b-dot" style="background:#FF5F57"></span><span class="b-dot" style="background:#FEBC2E"></span><span class="b-dot" style="background:#28C840"></span><span class="url"><svg viewBox="0 0 24 24" fill="none"><path d="M5 11V8a7 7 0 0 1 14 0v3M4 11h16v9H4z" stroke="currentColor" stroke-width="1.8"/></svg> parroquiaciudadarce.org · contacto</span></div><img src="deck-assets/web-contacto.jpg" alt="Contacto"></div>
+    </div>
+    <div class="pagenum">10</div>
+  </section>
+
+  <!-- ============ 11 · DIVIDER APP ============ -->
+  <section class="dark" data-label="La app">
+    <div class="dots-bg"></div>
+    <div class="wm" style="right:60px; top:50%; transform:translateY(-50%); width:440px"><svg viewBox="0 0 200 220" fill="none"><g fill="#9fc4e8"><path d="M100 8 78 30v26c-13 4-24 12-24 12v140h46V8Z" opacity=".9"/><path d="M100 8 122 30v26c13 4 24 12 24 12v140h-46V8Z" opacity=".65"/></g><path d="M100 0v22M88 11h24" stroke="#9fc4e8" stroke-width="4" stroke-linecap="round"/></svg></div>
+    <div class="pad" style="justify-content:center">
+      <span class="eyebrow g"><span class="dot"></span> Segunda parte</span>
+      <h2 class="head" style="font-size:130px; margin:26px 0 0; color:#fff">La app móvil</h2>
+      <div class="gold-rule" style="width:140px; margin:26px 0 24px"></div>
+      <p style="font-size:30px; color:#c4d6ee; max-width:58ch; line-height:1.5">La parroquia en el bolsillo de cada feligrés — y, sobre todo, la radio siempre a un toque. Así funciona, pantalla por pantalla.</p>
+    </div>
+    <div class="pagenum">11</div>
+  </section>
+
+  <!-- ============ 12 · APP Inicio + Radio + Horarios ============ -->
+  <section class="dark" data-label="App · Inicio, Radio, Horarios">
+    <div class="dots-bg"></div>
+    <div class="pad">
+      <span class="eyebrow" style="color:var(--sky-light)"><span class="dot"></span> La app · pantallas 1 a 3</span>
+      <div style="display:flex; justify-content:center; gap:88px; margin-top:10px; flex:1; align-items:center">
+        <figure class="shot" style="align-items:center; text-align:center"><div class="phone-shot" style="width:288px"><img src="deck-assets/full-inicio-crop.jpg" alt="Inicio"></div><figcaption><b>Inicio</b><span>El día de la parroquia<br>de un vistazo</span></figcaption></figure>
+        <figure class="shot" style="align-items:center; text-align:center"><div class="phone-shot" style="width:288px"><img src="deck-assets/full-radio-crop.jpg" alt="Radio"></div><figcaption><b>Radio en vivo</b><span>Escuchar la parroquia<br>a un toque</span></figcaption></figure>
+        <figure class="shot" style="align-items:center; text-align:center"><div class="phone-shot" style="width:288px"><img src="deck-assets/full-horarios-crop.jpg" alt="Horarios"></div><figcaption><b>Horarios</b><span>Misa y sacramentos<br>a la mano</span></figcaption></figure>
+      </div>
+    </div>
+    <div class="pagenum">12</div>
+  </section>
+
+  <!-- ============ 13 · APP Sectores + Eventos + Contacto ============ -->
+  <section class="dark" data-label="App · Sectores, Eventos, Contacto">
+    <div class="dots-bg"></div>
+    <div class="pad">
+      <span class="eyebrow" style="color:var(--sky-light)"><span class="dot"></span> La app · pantallas 4 a 6</span>
+      <div style="display:flex; justify-content:center; gap:88px; margin-top:10px; flex:1; align-items:center">
+        <figure class="shot" style="align-items:center; text-align:center"><div class="phone-shot" style="width:288px"><img src="deck-assets/full-sectores-crop.jpg" alt="Sectores"></div><figcaption><b>Sectores</b><span>Tu ermita y<br>tu comunidad</span></figcaption></figure>
+        <figure class="shot" style="align-items:center; text-align:center"><div class="phone-shot" style="width:288px"><img src="deck-assets/full-eventos-crop.jpg" alt="Eventos"></div><figcaption><b>Eventos</b><span>La agenda,<br>siempre contigo</span></figcaption></figure>
+        <figure class="shot" style="align-items:center; text-align:center"><div class="phone-shot" style="width:288px"><img src="deck-assets/full-contacto-crop.jpg" alt="Contacto"></div><figcaption><b>Contacto</b><span>Escribir por WhatsApp<br>al instante</span></figcaption></figure>
+      </div>
+    </div>
+    <div class="pagenum">13</div>
+  </section>
+
+  <!-- ============ 14 · CIERRE (cálido) ============ -->
+  <section class="dark" data-label="Cierre">
+    <div class="dots-bg"></div>
+    <div class="pad" style="justify-content:center; align-items:center; text-align:center">
+      <div style="position:relative; display:grid; place-items:center; margin-bottom:42px">
+        <span class="halo" style="width:520px; height:520px"></span>
+        <div class="logo-plate" style="width:280px; position:relative"><img src="app/assets/logo-full.png" alt="Inmaculada Concepción de María"></div>
+      </div>
+      <h2 class="head" style="font-size:96px; margin:0 0 24px; color:#fff; max-width:22ch">La parroquia, más <span class="it" style="color:var(--gold)">cerca</span> que nunca</h2>
+      <div class="gold-rule" style="width:130px; margin:0 0 26px"></div>
+      <p style="font-size:30px; color:#c4d6ee; max-width:60ch; line-height:1.5">Una sola casa digital — web y app — para informar, unir a la comunidad y llevar nuestra voz a cada hogar de Ciudad Arce y más allá.</p>
+    </div>
+    <div class="pagenum">14</div>
+  </section>
+
+</deck-stage>
+
+<script src="deck/deck-stage.js"></script>
+
+<template id="__bundler_thumbnail">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#051733"/><g transform="translate(50,52)" fill="#fff"><path d="M0-30-12-20v8c-5 2-9 5-9 5V30H0Z" opacity=".95"/><path d="M0-30 12-20v8c5 2 9 5 9 5V30H0Z" opacity=".72"/><path d="M0-34v10M-6-30h12" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></g></svg>
+</template>
+</body>
+</html>

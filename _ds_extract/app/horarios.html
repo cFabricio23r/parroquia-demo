@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Horarios y sacramentos · Parroquia Ciudad Arce</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ds.css">
+<style>
+.h-grid{ display:grid; grid-template-columns:1.1fr .9fr; gap:30px; align-items:start; }
+.big-sched{ background:var(--blue-soft); border:1px solid var(--border); border-radius:var(--r-xl); padding:32px; }
+.big-sched h3{ font-family:var(--display); font-weight:500; font-size:28px; margin:10px 0 20px; }
+.big-sched .sched-list{ display:flex; flex-direction:column; gap:11px; }
+.big-sched .sched-row{ background:#fff; }
+.big-sched .sched-row .time{ text-align:right; }
+.side-card{ padding:28px; }
+.side-card + .side-card{ margin-top:18px; }
+.side-card .ic{ width:48px; height:48px; border-radius:13px; background:var(--blue-tint); color:var(--blue); display:grid; place-items:center; margin-bottom:14px; }
+.side-card .ic svg{ width:24px; height:24px; }
+.side-card h4{ font-family:var(--display); font-weight:600; font-size:22px; }
+.side-card p{ color:var(--muted); font-size:14.5px; margin-top:6px; }
+.side-card .hint{ display:inline-flex; gap:8px; margin-top:14px; font-weight:700; color:var(--blue); font-size:14.5px; }
+.sacr-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.sacr-card{ padding:30px; display:flex; flex-direction:column; gap:13px; }
+.sacr-card .bl{ width:52px; height:52px; border-radius:14px; background:var(--blue); color:#fff; display:grid; place-items:center; font-family:var(--display); font-weight:600; font-size:22px; }
+.sacr-card h4{ font-family:var(--display); font-weight:600; font-size:23px; }
+.sacr-card p{ color:var(--muted); font-size:14.5px; line-height:1.5; }
+.sacr-card .when{ margin-top:auto; padding-top:12px; font-weight:700; color:var(--blue); font-size:14px; }
+.special{ display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+.special .row{ display:flex; align-items:center; gap:18px; padding:20px 24px; }
+.special .row h4{ font-family:var(--display); font-weight:600; font-size:19px; }
+.special .row p{ color:var(--muted); font-size:14px; }
+.cta-band{ background:linear-gradient(160deg,var(--blue),var(--navy)); color:#fff; border-radius:var(--r-xl); padding:48px; text-align:center; position:relative; overflow:hidden; }
+.cta-band .dots{ position:absolute; inset:0; opacity:.18; background-image:radial-gradient(rgba(255,255,255,.4) 1.2px,transparent 1.3px); background-size:22px 22px; }
+.cta-band h2{ font-family:var(--display); font-weight:500; font-size:clamp(28px,3.4vw,42px); position:relative; }
+.cta-band p{ color:#CFE2F5; font-size:17px; max-width:50ch; margin:14px auto 26px; position:relative; }
+.cta-band .acts{ display:flex; gap:13px; justify-content:center; flex-wrap:wrap; position:relative; }
+@media(max-width:1040px){ .h-grid{ grid-template-columns:1fr; } .sacr-grid{ grid-template-columns:1fr; } .special{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+
+<section class="page-hero" data-screen-label="Horarios">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">Inicio</a><span class="sep">/</span><span>Horarios y sacramentos</span></div>
+    <h1>Horarios y <em>sacramentos</em></h1>
+    <p class="lead">Misas, confesiones y la preparación de cada sacramento, con la información oficial siempre a la vista.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="h-grid">
+      <div class="big-sched reveal">
+        <span class="eyebrow">Misa dominical y entre semana</span>
+        <h3 class="serif">Horario regular de misas</h3>
+        <div class="sched-list">
+          <div class="sched-row"><span class="day">Lunes a viernes</span><span class="time">6:00 p.m.</span></div>
+          <div class="sched-row"><span class="day">Sábado</span><span class="time">5:00 p.m. (vespertina)</span></div>
+          <div class="sched-row"><span class="day">Domingo</span><span class="time">7:00 a.m. · 10:00 a.m. · 6:00 p.m.</span></div>
+          <div class="sched-row"><span class="day">Primer viernes de mes</span><span class="time">7:00 p.m. · Hora Santa</span></div>
+        </div>
+        <p class="muted" style="margin-top:18px; font-size:14px">Los horarios pueden variar en solemnidades y tiempos litúrgicos especiales. Consulta los avisos parroquiales.</p>
+      </div>
+      <div class="reveal">
+        <div class="card side-card">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18M5 9c3-1.4 11-1.4 14 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+          <h4>Confesiones</h4>
+          <p>Sábados de 4:00 a 5:00 p.m. en el templo, y por cita en la oficina parroquial.</p>
+          <a href="contacto.html" class="hint">Agendar por WhatsApp →</a>
+        </div>
+        <div class="card side-card">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="15" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M8 3v4M16 3v4M4 10h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+          <h4>Oficina parroquial</h4>
+          <p>Martes a sábado, 9:00 a.m. – 12:00 m. y 2:00 – 5:00 p.m.</p>
+          <a href="contacto.html" class="hint">Cómo llegar →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--soft">
+  <div class="wrap">
+    <div class="shead reveal"><h2>Preparación de <em>sacramentos</em></h2><p>Acompañamos a cada familia en los momentos importantes de su vida de fe.</p></div>
+    <div class="sacr-grid">
+      <div class="card card-hover sacr-card reveal"><span class="bl">B</span><h4>Bautizo</h4><p>Charla de preparación mensual para padres y padrinos. Inscríbete con anticipación en secretaría.</p><span class="when">Inscripción: primer sábado del mes</span></div>
+      <div class="card card-hover sacr-card reveal"><span class="bl">✝</span><h4>Primera Comunión</h4><p>Catequesis para niños y niñas durante el año pastoral, con acompañamiento a las familias.</p><span class="when">Catequesis: sábados 9:00 a.m.</span></div>
+      <div class="card card-hover sacr-card reveal"><span class="bl">⊕</span><h4>Confirmación</h4><p>Itinerario de formación para jóvenes y adultos que completan su iniciación cristiana.</p><span class="when">Inscripción abierta</span></div>
+      <div class="card card-hover sacr-card reveal"><span class="bl">M</span><h4>Matrimonio</h4><p>Trámites y curso prematrimonial con el equipo de pastoral familiar de la parroquia.</p><span class="when">Reserva con 3 meses de anticipación</span></div>
+      <div class="card card-hover sacr-card reveal"><span class="bl">U</span><h4>Unción de enfermos</h4><p>Visita a enfermos y celebración comunitaria de la unción. Solicítala en la oficina.</p><span class="when">Por solicitud</span></div>
+      <div class="card card-hover sacr-card reveal"><span class="bl">R</span><h4>Reconciliación</h4><p>Acompañamiento espiritual y confesión personal en los horarios señalados.</p><span class="when">Sábados 4:00 p.m.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="shead reveal"><h2>Celebraciones <em>especiales</em></h2><p>Cambios de horario y celebraciones según el calendario litúrgico.</p></div>
+    <div class="special">
+      <div class="card special-row row reveal"><span class="date-chip"><span class="d">08</span><span class="m">Jun</span></span><div><h4>Corpus Christi</h4><p>Misa solemne 9:00 a.m. y procesión por el centro.</p></div></div>
+      <div class="card special-row row reveal"><span class="date-chip"><span class="d">29</span><span class="m">Jun</span></span><div><h4>San Pedro y San Pablo</h4><p>Misa 6:00 p.m. en el templo parroquial.</p></div></div>
+      <div class="card special-row row reveal"><span class="date-chip"><span class="d">08</span><span class="m">Dic</span></span><div><h4>Inmaculada Concepción</h4><p>Fiesta patronal. Programación especial toda la semana.</p></div></div>
+      <div class="card special-row row reveal"><span class="date-chip"><span class="d">24</span><span class="m">Dic</span></span><div><h4>Nochebuena</h4><p>Misa de Gallo 8:00 p.m. Confirmar avisos parroquiales.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <div class="dots"></div>
+      <h2 class="serif">¿Necesitas preparar un sacramento?</h2>
+      <p>Escríbenos por WhatsApp o visita la oficina parroquial. Con gusto te acompañamos en cada paso.</p>
+      <div class="acts"><a href="contacto.html" class="btn btn-amber btn-lg">Contactar por WhatsApp</a><a href="contacto.html" class="btn btn-outline-light btn-lg">Ver ubicación</a></div>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script>window.PAGE='horarios';</script>
+<script src="image-slot.js"></script>
+<script src="partials.js"></script>
+</body>
+</html>

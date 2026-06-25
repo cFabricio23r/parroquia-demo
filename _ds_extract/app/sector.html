@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sector #8 — Ermita Las Cruces · Parroquia Ciudad Arce</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ds.css">
+<style>
+.cover{ position:relative; height:340px; border-radius:var(--r-xl); overflow:hidden; box-shadow:var(--sh-md); }
+.cover .ov{ position:absolute; inset:0; background:linear-gradient(180deg,rgba(5,23,51,.05),rgba(5,23,51,.55)); }
+.cover .meta{ position:absolute; left:32px; bottom:30px; right:32px; color:#fff; }
+.cover .badge{ margin-bottom:14px; }
+.cover h1{ font-family:var(--display); font-weight:500; font-size:clamp(34px,4.4vw,56px); line-height:1.02; }
+.detail{ display:grid; grid-template-columns:1.5fr 1fr; gap:40px; align-items:start; margin-top:44px; }
+.prose h2{ font-family:var(--display); font-weight:500; font-size:30px; margin:0 0 14px; }
+.prose p{ color:#3A4A60; font-size:16.5px; line-height:1.7; margin-bottom:16px; }
+.subsec{ margin-top:40px; }
+.act-list{ display:flex; flex-direction:column; gap:12px; }
+.act{ display:grid; grid-template-columns:auto 1fr auto; gap:18px; align-items:center; padding:18px 22px; }
+.act h4{ font-family:var(--display); font-weight:600; font-size:18px; }
+.act p{ color:var(--muted); font-size:14px; }
+.info-card{ padding:28px; }
+.info-card h3{ font-family:var(--display); font-weight:600; font-size:21px; margin-bottom:18px; }
+.info-row{ display:flex; gap:13px; padding:13px 0; border-bottom:1px solid var(--line-soft); }
+.info-row:last-child{ border:none; }
+.info-row svg{ width:20px; height:20px; color:var(--sky); flex:none; margin-top:2px; }
+.info-row .k{ font-size:12.5px; color:var(--muted); font-weight:600; }
+.info-row .v{ font-size:15px; font-weight:600; }
+.info-card .btn{ margin-top:18px; }
+@media(max-width:1040px){ .detail{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+
+<section class="section" style="padding-top:32px" data-screen-label="Sector detail">
+  <div class="wrap">
+    <div class="crumbs" style="margin-bottom:20px"><a href="index.html">Inicio</a><span class="sep">/</span><a href="sectores.html">Sectores</a><span class="sep">/</span><span>Sector #8</span></div>
+    <div class="ph-wrap cover reveal">
+      <div class="ph-fill"></div>
+      <image-slot id="sector-cover" shape="rect" placeholder="Foto de la ermita Las Cruces"></image-slot>
+      <div class="ov"></div>
+      <div class="meta">
+        <span class="badge badge-live"><span class="dot"></span> Sector #8</span>
+        <h1 class="serif">Ermita Las Cruces</h1>
+      </div>
+    </div>
+
+    <div class="detail">
+      <div class="prose reveal">
+        <h2 class="serif">Una comunidad que camina unida</h2>
+        <p>El Sector #8 reúne a las familias del cantón Las Cruces en torno a su ermita. Es una comunidad activa, conocida por sus vigilias de oración, su servicio en las fiestas patronales y el acompañamiento cercano entre vecinos.</p>
+        <p>Cada semana se celebra la Eucaristía y se reúnen los grupos de catequesis y oración. La ermita es también punto de encuentro para preparar las grandes celebraciones de toda la parroquia.</p>
+
+        <div class="subsec">
+          <h2 class="serif" style="font-size:26px">Próximas actividades del sector</h2>
+          <div class="act-list" style="margin-top:18px">
+            <a class="card card-hover act" href="evento.html"><span class="date-chip"><span class="d">24</span><span class="m">May</span></span><div><h4>Vigilia de Pentecostés</h4><p>6:00 p.m. · Ermita Las Cruces</p></div><span class="badge badge-amber">Vigilia</span></a>
+            <a class="card card-hover act" href="evento.html"><span class="date-chip"><span class="d">31</span><span class="m">May</span></span><div><h4>Rosario comunitario</h4><p>5:00 p.m. · Casa de la familia Ramírez</p></div><span class="badge badge-blue">Oración</span></a>
+            <a class="card card-hover act" href="evento.html"><span class="date-chip"><span class="d">07</span><span class="m">Jun</span></span><div><h4>Limpieza y arreglo de la ermita</h4><p>8:00 a.m. · Convocatoria de servidores</p></div><span class="badge badge-sky">Servicio</span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div class="card info-card">
+          <h3>Información del sector</h3>
+          <div class="info-row"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="1.8"/></svg><div><div class="k">Ubicación</div><div class="v">Cantón Las Cruces, Ciudad Arce</div></div></div>
+          <div class="info-row"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><div><div class="k">Misa semanal</div><div class="v">Sábado · 5:00 p.m.</div></div></div>
+          <div class="info-row"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M4 20a8 8 0 0 1 16 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><div><div class="k">Responsable</div><div class="v">Sra. María Hernández</div></div></div>
+          <div class="info-row"><svg viewBox="0 0 24 24" fill="none"><path d="M5 4h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><div><div class="k">Contacto</div><div class="v">WhatsApp del sector</div></div></div>
+          <a href="contacto.html" class="btn btn-primary btn-block">Contactar al sector</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script>window.PAGE='sectores';</script>
+<script src="image-slot.js"></script>
+<script src="partials.js"></script>
+</body>
+</html>

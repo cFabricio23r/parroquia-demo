@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sectores y ermitas · Parroquia Ciudad Arce</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ds.css">
+<style>
+.tools{ display:flex; gap:16px; align-items:center; flex-wrap:wrap; margin-bottom:32px; }
+.search{ flex:1; min-width:240px; display:flex; align-items:center; gap:11px; background:#fff; border:1.5px solid var(--border); border-radius:var(--r-pill); padding:13px 20px; }
+.search svg{ width:19px; height:19px; color:var(--muted); flex:none; }
+.search input{ border:none; outline:none; font:inherit; width:100%; color:var(--text); background:transparent; }
+.chips{ display:flex; gap:9px; flex-wrap:wrap; }
+.sec-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+.sec-card{ overflow:hidden; display:flex; flex-direction:column; }
+.sec-card .media{ position:relative; height:170px; }
+.sec-card .media .num{ position:absolute; top:14px; left:14px; background:rgba(255,255,255,.92); color:var(--blue); font-family:var(--display); font-weight:600; font-size:15px; padding:5px 13px; border-radius:var(--r-pill); }
+.sec-card .body{ padding:24px; display:flex; flex-direction:column; flex:1; }
+.sec-card h3{ font-family:var(--display); font-weight:600; font-size:23px; line-height:1.05; }
+.sec-card .loc{ display:flex; align-items:center; gap:7px; color:var(--muted); font-size:13.5px; margin-top:7px; }
+.sec-card .loc svg{ width:15px; height:15px; color:var(--sky); }
+.sec-card p{ color:var(--muted); font-size:14px; line-height:1.5; margin-top:12px; }
+.sec-card .ft{ display:flex; align-items:center; justify-content:space-between; margin-top:auto; padding-top:18px; }
+.sec-card .ft .when{ font-size:13px; font-weight:700; color:var(--blue); }
+.sec-card .ft .go{ display:inline-flex; align-items:center; gap:6px; font-weight:700; color:var(--blue); font-size:14px; }
+.sec-card .ft .go svg{ width:15px; height:15px; transition:transform .15s; }
+.sec-card:hover .ft .go svg{ transform:translateX(3px); }
+@media(max-width:980px){ .sec-grid{ grid-template-columns:1fr 1fr; } }
+@media(max-width:600px){ .sec-grid{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+
+<section class="page-hero" data-screen-label="Sectores">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">Inicio</a><span class="sep">/</span><span>Sectores y ermitas</span></div>
+    <h1>Sectores y <em>ermitas</em></h1>
+    <p class="lead">La parroquia vive en sus comunidades. Encuentra tu sector, su ermita, horarios de misa, responsables y actividades cercanas.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="tools reveal">
+      <label class="search"><svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input placeholder="Buscar sector, ermita o comunidad…"></label>
+      <div class="chips">
+        <button class="chip active">Todos</button>
+        <button class="chip">Con misa semanal</button>
+        <button class="chip">Centro</button>
+        <button class="chip">Zona rural</button>
+      </div>
+    </div>
+    <div class="sec-grid">
+      <a class="card card-hover sec-card reveal" href="sector.html">
+        <div class="ph-wrap media"><div class="ph-fill"></div><image-slot id="s1" shape="rect" placeholder="Ermita"></image-slot><span class="num">Sector #8</span></div>
+        <div class="body"><h3>Ermita Las Cruces</h3><div class="loc"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z" stroke="currentColor" stroke-width="1.8"/></svg> Cantón Las Cruces</div><p>Comunidad activa con vigilias y actividades para las familias del sector.</p><div class="ft"><span class="when">Misa: sáb 5:00 p.m.</span><span class="go">Ver sector <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div>
+      </a>
+      <a class="card card-hover sec-card reveal" href="sector.html">
+        <div class="ph-wrap media"><div class="ph-fill"></div><image-slot id="s2" shape="rect" placeholder="Ermita"></image-slot><span class="num">Sector #1</span></div>
+        <div class="body"><h3>Ermita San José</h3><div class="loc"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z" stroke="currentColor" stroke-width="1.8"/></svg> Casco urbano</div><p>Comunidad del centro, con catequesis y grupos de oración entre semana.</p><div class="ft"><span class="when">Misa: dom 8:00 a.m.</span><span class="go">Ver sector <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div>
+      </a>
+      <a class="card card-hover sec-card reveal" href="sector.html">
+        <div class="ph-wrap media"><div class="ph-fill"></div><image-slot id="s3" shape="rect" placeholder="Ermita"></image-slot><span class="num">Sector #3</span></div>
+        <div class="body"><h3>Ermita La Esperanza</h3><div class="loc"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z" stroke="currentColor" stroke-width="1.8"/></svg> Colonia La Esperanza</div><p>Sector joven con fuerte presencia de pastoral juvenil y misa familiar.</p><div class="ft"><span class="when">Misa: dom 4:00 p.m.</span><span class="go">Ver sector <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div>
+      </a>
+      <a class="card card-hover sec-card reveal" href="sector.html">
+        <div class="ph-wrap media"><div class="ph-fill"></div><image-slot id="s4" shape="rect" placeholder="Ermita"></image-slot><span class="num">Sector #5</span></div>
+        <div class="body"><h3>Ermita El Calvario</h3><div class="loc"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z" stroke="currentColor" stroke-width="1.8"/></svg> Barrio El Calvario</div><p>Comunidad tradicional, con devociones y celebraciones patronales propias.</p><div class="ft"><span class="when">Misa: vie 6:00 p.m.</span><span class="go">Ver sector <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div>
+      </a>
+      <a class="card card-hover sec-card reveal" href="sector.html">
+        <div class="ph-wrap media"><div class="ph-fill"></div><image-slot id="s5" shape="rect" placeholder="Ermita"></image-slot><span class="num">Sector #6</span></div>
+        <div class="body"><h3>Ermita Santa Lucía</h3><div class="loc"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z" stroke="currentColor" stroke-width="1.8"/></svg> Cantón San Antonio</div><p>Sector rural con gran tradición de procesiones y servicio comunitario.</p><div class="ft"><span class="when">Misa: dom 9:00 a.m.</span><span class="go">Ver sector <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div>
+      </a>
+      <a class="card card-hover sec-card reveal" href="sector.html">
+        <div class="ph-wrap media"><div class="ph-fill"></div><image-slot id="s6" shape="rect" placeholder="Ermita"></image-slot><span class="num">Sector #7</span></div>
+        <div class="body"><h3>Ermita Cristo Rey</h3><div class="loc"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z" stroke="currentColor" stroke-width="1.8"/></svg> Colonia Las Flores</div><p>Comunidad en crecimiento, con catequesis familiar y nuevos servidores.</p><div class="ft"><span class="when">Misa: sáb 4:00 p.m.</span><span class="go">Ver sector <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script>window.PAGE='sectores';</script>
+<script src="image-slot.js"></script>
+<script src="partials.js"></script>
+<script>
+  document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{ document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active')); c.classList.add('active'); }));
+</script>
+</body>
+</html>

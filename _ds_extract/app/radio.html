@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Radio parroquial · Parroquia Ciudad Arce</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ds.css">
+<style>
+.radio-hero{ background:linear-gradient(160deg, var(--navy), var(--navy-deep)); color:#fff; position:relative; overflow:hidden; }
+.radio-hero .dots{ position:absolute; inset:0; opacity:.16; background-image:radial-gradient(rgba(255,255,255,.4) 1.2px,transparent 1.3px); background-size:22px 22px; }
+.radio-hero .wrap{ position:relative; display:grid; grid-template-columns:1.2fr .8fr; gap:40px; align-items:center; padding-block:56px; }
+.radio-hero .crumbs{ color:#9DB0CC; }
+.radio-hero .crumbs a:hover{ color:#fff; }
+.radio-hero h1{ font-family:var(--display); font-weight:500; font-size:clamp(40px,5vw,64px); line-height:1.02; margin:10px 0 14px; }
+.radio-hero h1 em{ font-style:italic; color:var(--sky-light); }
+.radio-hero p{ color:#B6C6DD; font-size:18px; max-width:46ch; }
+.now-card{ background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.14); border-radius:var(--r-xl); padding:30px; }
+.now-card .status{ display:inline-flex; align-items:center; gap:9px; font-weight:700; color:#fff; font-size:13.5px; }
+.now-card .status .live-dot{ background:var(--amber); }
+.now-card h3{ font-family:var(--display); font-weight:500; font-size:30px; margin:12px 0 6px; }
+.now-card .sub{ color:#9DB0CC; font-size:14.5px; }
+.now-card .eq{ margin:22px 0; height:50px; }
+.controls{ display:flex; align-items:center; gap:16px; }
+.play-fab{ width:64px; height:64px; border-radius:50%; background:var(--amber); color:#fff; display:grid; place-items:center; box-shadow:0 12px 26px -8px rgba(232,143,33,.6); flex:none; transition:transform .14s; }
+.play-fab:hover{ transform:scale(1.06); }
+.play-fab svg{ width:26px; height:26px; }
+.vol{ flex:1; height:6px; border-radius:3px; background:rgba(255,255,255,.18); position:relative; }
+.vol::after{ content:""; position:absolute; left:0; top:0; bottom:0; width:62%; border-radius:3px; background:var(--sky-light); }
+
+.prog-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+.prog{ display:grid; grid-template-columns:auto 1fr auto; gap:18px; align-items:center; padding:20px 24px; }
+.prog .tm{ width:74px; text-align:center; }
+.prog .tm .h{ font-family:var(--display); font-weight:600; font-size:20px; color:var(--blue); line-height:1; }
+.prog .tm .ap{ font-size:11px; font-weight:700; color:var(--muted); letter-spacing:.06em; }
+.prog h4{ font-family:var(--display); font-weight:600; font-size:19px; }
+.prog p{ color:var(--muted); font-size:14px; margin-top:3px; }
+.prog .on{ font-size:12px; font-weight:700; color:var(--ok); }
+.feat-progs{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.fp{ padding:26px; }
+.fp .ic{ width:48px; height:48px; border-radius:13px; background:var(--blue-tint); color:var(--blue); display:grid; place-items:center; margin-bottom:14px; }
+.fp h4{ font-family:var(--display); font-weight:600; font-size:21px; }
+.fp p{ color:var(--muted); font-size:14px; margin-top:6px; line-height:1.5; }
+.cta-band{ background:linear-gradient(160deg,var(--sky),var(--blue)); color:#fff; border-radius:var(--r-xl); padding:48px; text-align:center; }
+.cta-band h2{ font-family:var(--display); font-weight:500; font-size:clamp(28px,3.4vw,42px); }
+.cta-band p{ color:#E3F3FB; font-size:17px; max-width:50ch; margin:14px auto 26px; }
+@media(max-width:1040px){ .radio-hero .wrap{ grid-template-columns:1fr; } .prog-grid{ grid-template-columns:1fr; } .feat-progs{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+
+<section class="radio-hero" data-screen-label="Radio">
+  <div class="dots"></div>
+  <div class="wrap">
+    <div>
+      <div class="crumbs"><a href="index.html">Inicio</a><span class="sep">/</span><span>Radio parroquial</span></div>
+      <h1 class="serif">Radio <em>parroquial</em></h1>
+      <p>Un canal de evangelización para escuchar en vivo, compartir avisos y acompañar la vida de la comunidad — desde casa, el trabajo o el camino.</p>
+    </div>
+    <div class="now-card" id="player">
+      <span class="status"><span class="live-dot"></span> TRANSMITIENDO EN VIVO</span>
+      <h3 class="serif">Evangelio del día</h3>
+      <div class="sub">Reflexión y música católica · con el P. José</div>
+      <div class="eq" id="eq"><i style="height:40%"></i><i style="height:72%"></i><i style="height:95%"></i><i style="height:55%"></i><i style="height:82%"></i><i style="height:38%"></i><i style="height:64%"></i><i style="height:48%"></i><i style="height:76%"></i><i style="height:60%"></i></div>
+      <div class="controls">
+        <button class="play-fab" id="playBtn" aria-label="Reproducir"><svg id="playIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+        <div class="vol"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="shead reveal"><h2>Programación <em>de la semana</em></h2><p>Lo que suena cada día en la radio de la parroquia.</p></div>
+    <div class="prog-grid">
+      <div class="card prog reveal"><div class="tm"><div class="h">6:00</div><div class="ap">A.M.</div></div><div><h4>Evangelio del día</h4><p>Reflexión y música para empezar la jornada</p></div><span class="on">● En vivo</span></div>
+      <div class="card prog reveal"><div class="tm"><div class="h">12:00</div><div class="ap">M.</div></div><div><h4>Ángelus y avisos</h4><p>Oración del mediodía y comunicados parroquiales</p></div></div>
+      <div class="card prog reveal"><div class="tm"><div class="h">5:00</div><div class="ap">P.M.</div></div><div><h4>Una voz desde mi sector</h4><p>Historias y avisos de las comunidades</p></div></div>
+      <div class="card prog reveal"><div class="tm"><div class="h">7:00</div><div class="ap">P.M.</div></div><div><h4>Jóvenes con fe</h4><p>Reflexión y vida juvenil</p></div></div>
+      <div class="card prog reveal"><div class="tm"><div class="h">8:00</div><div class="ap">P.M.</div></div><div><h4>Hora de alabanza</h4><p>Música católica y oración</p></div></div>
+      <div class="card prog reveal"><div class="tm"><div class="h">9:00</div><div class="ap">P.M.</div></div><div><h4>Testimonios que edifican</h4><p>Historias de fe de la comunidad</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--soft">
+  <div class="wrap">
+    <div class="shead reveal"><h2>Programas <em>destacados</em></h2><p>Espacios pensados para cada miembro de la familia parroquial.</p></div>
+    <div class="feat-progs">
+      <div class="card card-hover fp reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M4 19V5l8 4 8-4v14l-8-4-8 4z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span><h4>Evangelio del día</h4><p>La Palabra de cada jornada con una breve reflexión pastoral.</p></div>
+      <div class="card card-hover fp reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.7"/><path d="M4 20a8 8 0 0 1 16 0" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><h4>Matrimonios con propósito</h4><p>Acompañamiento para fortalecer la vida en familia.</p></div>
+      <div class="card card-hover fp reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18M5 9c3-1.4 11-1.4 14 0" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><h4>Testimonios que edifican</h4><p>Voces reales de la comunidad que inspiran la fe.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <h2 class="serif">Envía tu saludo o intención de oración</h2>
+      <p>Comparte un saludo, una petición o un agradecimiento. Lo leemos al aire y oramos juntos como comunidad.</p>
+      <div style="display:flex; gap:13px; justify-content:center; flex-wrap:wrap"><a href="contacto.html" class="btn btn-white btn-lg">Enviar por WhatsApp</a><a href="contacto.html" class="btn btn-outline-light btn-lg">Pedir oración</a></div>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script>window.PAGE='radio';</script>
+<script src="image-slot.js"></script>
+<script src="partials.js"></script>
+<script>
+  const playBtn=document.getElementById('playBtn'), eq=document.getElementById('eq'), icon=document.getElementById('playIcon');
+  let playing=true;
+  playBtn.addEventListener('click',()=>{ playing=!playing; eq.classList.toggle('paused',!playing);
+    icon.innerHTML = playing ? '<path d="M8 5v14l11-7z"/>' : '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>'; });
+</script>
+</body>
+</html>

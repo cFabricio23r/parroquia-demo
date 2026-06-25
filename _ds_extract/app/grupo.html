@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pastoral Juvenil · Parroquia Ciudad Arce</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ds.css">
+<style>
+.detail{ display:grid; grid-template-columns:1.5fr 1fr; gap:40px; align-items:start; }
+.prose h2{ font-family:var(--display); font-weight:500; font-size:30px; margin:0 0 14px; }
+.prose h3{ font-family:var(--display); font-weight:600; font-size:22px; margin:32px 0 12px; }
+.prose p{ color:#3A4A60; font-size:16.5px; line-height:1.7; margin-bottom:16px; }
+.prose ul.checks{ display:flex; flex-direction:column; gap:11px; margin-top:8px; }
+.prose ul.checks li{ display:flex; gap:12px; align-items:flex-start; font-size:16px; color:#3A4A60; }
+.prose ul.checks svg{ width:22px; height:22px; color:var(--ok); flex:none; margin-top:1px; }
+.info-card{ padding:28px; }
+.info-card h3{ font-family:var(--display); font-weight:600; font-size:21px; margin-bottom:18px; }
+.info-row{ display:flex; gap:13px; padding:13px 0; border-bottom:1px solid var(--line-soft); }
+.info-row:last-of-type{ border:none; }
+.info-row svg{ width:20px; height:20px; color:var(--sky); flex:none; margin-top:2px; }
+.info-row .k{ font-size:12.5px; color:var(--muted); font-weight:600; }
+.info-row .v{ font-size:15px; font-weight:600; }
+.info-card .btn{ margin-top:10px; }
+@media(max-width:1040px){ .detail{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+
+<section class="page-hero" data-screen-label="Grupo detail">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">Inicio</a><span class="sep">/</span><a href="grupos.html">Grupos</a><span class="sep">/</span><span>Pastoral Juvenil</span></div>
+    <span class="badge badge-amber" style="margin-bottom:6px">Jóvenes</span>
+    <h1>Pastoral <em>Juvenil</em></h1>
+    <p class="lead">Formación, servicio y misión para jóvenes que quieren vivir su fe en comunidad y dejar huella en la parroquia.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="detail">
+      <div class="prose reveal">
+        <h2 class="serif">Quiénes somos</h2>
+        <p>La Pastoral Juvenil reúne a adolescentes y jóvenes de todos los sectores para crecer en la fe, formarse como líderes cristianos y servir a la comunidad. Nos encontramos cada semana para orar, compartir y preparar actividades misioneras.</p>
+        <p>Creemos que cada joven tiene un lugar en la Iglesia. Aquí encontrarás amistad, acompañamiento y oportunidades reales de servicio.</p>
+        <h3 class="serif">Lo que vivimos juntos</h3>
+        <ul class="checks">
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="m5 12 5 5 9-11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Encuentros semanales de oración y formación</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="m5 12 5 5 9-11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Retiros, convivencias y misiones juveniles</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="m5 12 5 5 9-11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Servicio en celebraciones y obras de caridad</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="m5 12 5 5 9-11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Animación musical y producción de la radio juvenil</li>
+        </ul>
+        <h3 class="serif">Cómo integrarte</h3>
+        <p>No necesitas experiencia previa, solo ganas de participar. Acércate un sábado a las 4:00 p.m. o escríbenos por WhatsApp y te recibimos con gusto.</p>
+      </div>
+
+      <div class="reveal">
+        <div class="card info-card">
+          <h3>Datos del grupo</h3>
+          <div class="info-row"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><div><div class="k">Reunión</div><div class="v">Sábados · 4:00 p.m.</div></div></div>
+          <div class="info-row"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z" stroke="currentColor" stroke-width="1.8"/></svg><div><div class="k">Lugar</div><div class="v">Salón juvenil parroquial</div></div></div>
+          <div class="info-row"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M4 20a8 8 0 0 1 16 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><div><div class="k">Coordinador</div><div class="v">Carlos Mejía</div></div></div>
+          <div class="info-row"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><div><div class="k">Dirigido a</div><div class="v">Jóvenes de 14 a 28 años</div></div></div>
+          <a href="contacto.html" class="btn btn-primary btn-block">Quiero participar</a>
+          <a href="contacto.html" class="btn btn-soft btn-block" style="margin-top:10px">Escribir por WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script>window.PAGE='grupos';</script>
+<script src="image-slot.js"></script>
+<script src="partials.js"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grupos y ministerios · Parroquia Ciudad Arce</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ds.css">
+<style>
+.chips{ display:flex; gap:9px; flex-wrap:wrap; margin-bottom:32px; }
+.grp-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+.grp-card{ padding:28px; display:flex; flex-direction:column; }
+.grp-card h3{ font-family:var(--display); font-weight:600; font-size:23px; line-height:1.06; margin:14px 0 8px; }
+.grp-card p{ color:var(--muted); font-size:14.5px; line-height:1.5; }
+.grp-card .meta{ display:flex; flex-direction:column; gap:8px; margin:18px 0; }
+.grp-card .meta div{ display:flex; align-items:center; gap:9px; color:#3A4A60; font-size:14px; font-weight:600; }
+.grp-card .meta svg{ width:16px; height:16px; color:var(--sky); flex:none; }
+.grp-card .go{ margin-top:auto; display:inline-flex; align-items:center; gap:6px; font-weight:700; color:var(--blue); font-size:14.5px; }
+.grp-card .go svg{ width:16px; height:16px; transition:transform .15s; }
+.grp-card:hover .go svg{ transform:translateX(3px); }
+@media(max-width:980px){ .grp-grid{ grid-template-columns:1fr 1fr; } }
+@media(max-width:600px){ .grp-grid{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+
+<section class="page-hero" data-screen-label="Grupos">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">Inicio</a><span class="sep">/</span><span>Grupos y ministerios</span></div>
+    <h1>Grupos y <em>ministerios</em></h1>
+    <p class="lead">Espacios para servir, formarse y crecer en fe junto a otros. Encuentra la comunidad donde poner tus dones al servicio de la parroquia.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="chips reveal">
+      <button class="chip active">Todos</button>
+      <button class="chip">Oración</button>
+      <button class="chip">Jóvenes</button>
+      <button class="chip">Familias</button>
+      <button class="chip">Liturgia</button>
+      <button class="chip">Servicio</button>
+    </div>
+    <div class="grp-grid">
+      <a class="card card-hover grp-card reveal" href="grupo.html">
+        <span class="badge badge-blue">Matrimonios</span><h3>Encuentros Conyugales</h3>
+        <p>Fortalece la vida matrimonial desde la fe, el diálogo y la comunidad.</p>
+        <div class="meta"><div><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg> Viernes · 7:00 p.m.</div><div><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z" stroke="currentColor" stroke-width="1.8"/></svg> Salón parroquial</div></div>
+        <span class="go">Conocer más <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+      <a class="card card-hover grp-card reveal" href="grupo.html">
+        <span class="badge badge-sky">Oración</span><h3>Renovación Carismática</h3>
+        <p>Encuentros de alabanza, predicación y comunidad para crecer en el Espíritu.</p>
+        <div class="meta"><div><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg> Martes · 7:00 p.m.</div><div><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z" stroke="currentColor" stroke-width="1.8"/></svg> Templo parroquial</div></div>
+        <span class="go">Conocer más <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+      <a class="card card-hover grp-card reveal" href="grupo.html">
+        <span class="badge badge-amber">Jóvenes</span><h3>Pastoral Juvenil</h3>
+        <p>Formación, servicio y misión para jóvenes de toda la parroquia.</p>
+        <div class="meta"><div><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg> Sábado · 4:00 p.m.</div><div><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z" stroke="currentColor" stroke-width="1.8"/></svg> Salón juvenil</div></div>
+        <span class="go">Conocer más <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+      <a class="card card-hover grp-card reveal" href="grupo.html">
+        <span class="badge badge-blue">Formación</span><h3>Catequesis</h3>
+        <p>Acompañamiento en la iniciación cristiana de niños, jóvenes y adultos.</p>
+        <div class="meta"><div><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg> Sábado · 9:00 a.m.</div><div><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z" stroke="currentColor" stroke-width="1.8"/></svg> Aulas parroquiales</div></div>
+        <span class="go">Conocer más <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+      <a class="card card-hover grp-card reveal" href="grupo.html">
+        <span class="badge badge-sky">Liturgia</span><h3>Ministerios litúrgicos</h3>
+        <p>Lectores, monaguillos, coro y ministros que sirven en las celebraciones.</p>
+        <div class="meta"><div><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg> Según calendario</div><div><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z" stroke="currentColor" stroke-width="1.8"/></svg> Templo parroquial</div></div>
+        <span class="go">Conocer más <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+      <a class="card card-hover grp-card reveal" href="grupo.html">
+        <span class="badge badge-amber">Servicio</span><h3>Cáritas parroquial</h3>
+        <p>Obras de caridad y acompañamiento a las familias más necesitadas.</p>
+        <div class="meta"><div><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg> Jueves · 3:00 p.m.</div><div><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z" stroke="currentColor" stroke-width="1.8"/></svg> Oficina parroquial</div></div>
+        <span class="go">Conocer más <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script>window.PAGE='grupos';</script>
+<script src="image-slot.js"></script>
+<script src="partials.js"></script>
+<script>
+  document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{ document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active')); c.classList.add('active'); }));
+</script>
+</body>
+</html>

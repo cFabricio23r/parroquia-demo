@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inicio · Parroquia Inmaculada Concepción de María — Ciudad Arce</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ds.css">
+<style>
+/* ---------- Home-only ---------- */
+.hero{ position:relative; overflow:hidden; background:
+  radial-gradient(58% 50% at 82% -5%, rgba(97,194,230,.20), transparent 60%),
+  radial-gradient(50% 55% at 0% 100%, rgba(31,149,199,.10), transparent 60%),
+  linear-gradient(180deg, var(--bg-soft), #fff); }
+.hero .wrap{ display:grid; grid-template-columns:1.04fr .96fr; gap:52px; align-items:center; padding-block:64px 80px; }
+.hero h1{ font-family:var(--display); font-weight:500; font-size:clamp(48px,6.2vw,86px); line-height:.98; letter-spacing:-.015em; margin:22px 0; }
+.hero h1 em{ font-style:italic; color:var(--blue); }
+.hero .lead{ font-size:19px; color:var(--muted); max-width:46ch; }
+.hero .tag{ display:inline-flex; align-items:center; gap:9px; background:#fff; border:1px solid var(--border); color:var(--blue); font-weight:700; font-size:13px; padding:8px 16px; border-radius:var(--r-pill); box-shadow:0 4px 14px -8px rgba(5,23,51,.25); }
+.hero .tag .d{ width:8px; height:8px; border-radius:50%; background:var(--amber); }
+.hero-cta{ display:flex; flex-wrap:wrap; gap:13px; margin-top:30px; }
+.hero-stats{ display:flex; gap:34px; margin-top:38px; }
+.hero-stats .n{ font-family:var(--display); font-weight:500; font-size:40px; color:var(--blue); line-height:1; }
+.hero-stats .l{ font-size:13px; color:var(--muted); margin-top:4px; max-width:14ch; }
+
+.hero-media{ position:relative; }
+.hero-photo{ border-radius:var(--r-xl); aspect-ratio:1.28/1; box-shadow:var(--sh-lg); }
+.hero-cards{ display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:16px; }
+.glass{ background:rgba(255,255,255,.72); backdrop-filter:blur(10px); border:1px solid #fff; border-radius:var(--r-lg); padding:20px; box-shadow:var(--sh-md); }
+.glass .eyebrow{ display:inline-flex; align-items:center; gap:7px; }
+.glass .eyebrow .d{ width:7px; height:7px; border-radius:50%; background:var(--amber); }
+.glass h4{ font-family:var(--display); font-weight:600; font-size:22px; line-height:1.05; margin:9px 0 5px; }
+.glass p{ font-size:13.5px; color:var(--muted); }
+.glass .pb{ display:inline-grid; place-items:center; width:42px; height:42px; border-radius:50%; background:var(--amber); color:#fff; margin-top:10px; }
+
+/* quick actions */
+.quick{ display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
+.qa{ display:flex; flex-direction:column; gap:13px; padding:24px; }
+.qa .ic{ width:50px; height:50px; border-radius:14px; background:var(--blue-tint); color:var(--blue); display:grid; place-items:center; }
+.qa .ic svg{ width:25px; height:25px; }
+.qa h3{ font-family:var(--display); font-weight:600; font-size:21px; }
+.qa p{ color:var(--muted); font-size:14px; line-height:1.45; }
+.qa .go{ margin-top:auto; display:inline-flex; align-items:center; gap:6px; color:var(--blue); font-weight:700; font-size:14.5px; padding-top:4px; }
+.qa .go svg{ width:16px; height:16px; transition:transform .15s; }
+.qa:hover .go svg{ transform:translateX(3px); }
+
+/* mass + minicards */
+.mass-grid{ display:grid; grid-template-columns:1.05fr 1.25fr; gap:30px; align-items:start; }
+.sched-card{ background:var(--blue-soft); border:1px solid var(--border); border-radius:var(--r-xl); padding:30px; }
+.sched-card h3{ font-family:var(--display); font-weight:500; font-size:30px; line-height:1.05; margin:12px 0 20px; }
+.sched-list{ display:flex; flex-direction:column; gap:11px; }
+.sched-list .sched-row{ background:#fff; }
+.sacr-grid{ display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+.sacr{ padding:24px; display:flex; flex-direction:column; gap:12px; }
+.sacr .bl{ width:48px; height:48px; border-radius:13px; background:var(--blue); color:#fff; display:grid; place-items:center; font-family:var(--display); font-weight:600; font-size:20px; }
+.sacr h4{ font-family:var(--display); font-weight:600; font-size:20px; }
+.sacr p{ color:var(--muted); font-size:14px; line-height:1.45; }
+
+/* events */
+.ev-grid{ display:grid; grid-template-columns:1.5fr 1fr; gap:24px; align-items:stretch; }
+.ev-list{ padding:12px; }
+.ev-row{ display:grid; grid-template-columns:auto 1fr auto; gap:20px; align-items:center; padding:20px; border-radius:var(--r-md); transition:background .15s; }
+.ev-row + .ev-row{ border-top:1px solid var(--line-soft); }
+.ev-row:hover{ background:var(--bg-soft); }
+.ev-row h4{ font-family:var(--display); font-weight:600; font-size:20px; line-height:1.05; }
+.ev-row p{ color:var(--muted); font-size:14.5px; margin-top:3px; }
+.ev-feat{ position:relative; overflow:hidden; background:linear-gradient(160deg, var(--blue), var(--navy)); color:#fff; border-radius:var(--r-xl); padding:34px; display:flex; flex-direction:column; box-shadow:var(--sh-md); }
+.ev-feat .dots{ position:absolute; inset:0; opacity:.22; background-image:radial-gradient(rgba(255,255,255,.4) 1.2px,transparent 1.3px); background-size:20px 20px; }
+.ev-feat .eyebrow{ color:var(--sky-light); position:relative; }
+.ev-feat h3{ font-family:var(--display); font-weight:500; font-size:30px; line-height:1.08; margin:auto 0 14px; position:relative; }
+.ev-feat p{ color:#CFE2F5; font-size:15px; position:relative; }
+.ev-feat .btn{ margin-top:20px; position:relative; align-self:flex-start; }
+
+/* featured sector */
+.sector-feat{ display:grid; grid-template-columns:1fr 1fr; gap:0; border-radius:var(--r-xl); overflow:hidden; border:1px solid var(--border); box-shadow:var(--sh-md); }
+.sector-feat .media{ position:relative; min-height:360px; }
+.sector-feat .body{ padding:44px; display:flex; flex-direction:column; justify-content:center; background:#fff; }
+.sector-feat h3{ font-family:var(--display); font-weight:500; font-size:clamp(30px,3.4vw,42px); line-height:1.04; margin:14px 0 12px; }
+.sector-feat p{ color:var(--muted); font-size:16px; line-height:1.6; max-width:42ch; }
+.sector-feat .meta{ display:flex; flex-wrap:wrap; gap:10px; margin:20px 0 26px; }
+
+/* radio */
+.section--navy .shead h2{ color:#fff; }
+.section--navy .shead h2 em{ color:var(--sky-light); }
+.section--navy .shead p{ color:#A9BCD8; }
+.radio-grid{ display:grid; grid-template-columns:1.25fr 1fr; gap:28px; align-items:start; }
+.player{ background:linear-gradient(150deg, #0C2950, #06182F); border:1px solid rgba(255,255,255,.1); border-radius:var(--r-xl); padding:34px; }
+.player .eyebrow{ color:var(--sky-light); }
+.player h3{ font-family:var(--display); font-weight:500; font-size:40px; margin:10px 0 12px; }
+.player p{ color:#B6C6DD; font-size:15.5px; max-width:46ch; }
+.player .eq{ margin:22px 0 26px; height:54px; }
+.player .acts{ display:flex; flex-wrap:wrap; gap:12px; }
+.shows{ display:flex; flex-direction:column; gap:12px; }
+.show{ display:flex; align-items:center; justify-content:space-between; gap:14px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); border-radius:var(--r-md); padding:18px 22px; transition:background .15s; }
+.show:hover{ background:rgba(255,255,255,.09); }
+.show h4{ font-family:var(--display); font-weight:600; font-size:18px; }
+.show p{ color:#9DB0CC; font-size:13.5px; margin-top:2px; }
+.show .t{ color:var(--sky-light); font-weight:800; white-space:nowrap; }
+
+/* groups */
+.grp-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.grp{ padding:28px; }
+.grp .tp{ display:flex; align-items:center; justify-content:space-between; }
+.grp h3{ font-family:var(--display); font-weight:600; font-size:23px; margin:14px 0 8px; }
+.grp p{ color:var(--muted); font-size:14.5px; line-height:1.5; }
+.grp .meta{ display:flex; align-items:center; gap:8px; margin-top:16px; color:var(--muted); font-size:13.5px; font-weight:600; }
+.grp .meta svg{ width:16px; height:16px; color:var(--sky); }
+
+/* news + multimedia */
+.news-grid{ display:grid; grid-template-columns:1fr 1fr; gap:44px; align-items:start; }
+.news-list{ display:flex; flex-direction:column; gap:14px; }
+.news-item{ display:grid; grid-template-columns:auto 1fr; gap:18px; align-items:center; padding:20px 22px; }
+.news-item .badge{ align-self:flex-start; }
+.news-item h4{ font-family:var(--display); font-weight:600; font-size:19px; line-height:1.1; }
+.news-item p{ color:var(--muted); font-size:14px; margin-top:4px; }
+.news-item .dt{ font-size:12.5px; color:var(--muted); font-weight:600; margin-bottom:6px; }
+.media-card{ position:relative; overflow:hidden; border-radius:var(--r-xl); min-height:420px; display:flex; flex-direction:column; justify-content:flex-end; padding:34px; color:#fff; box-shadow:var(--sh-md); }
+.media-card .play{ position:absolute; top:34px; left:34px; width:62px; height:62px; border-radius:50%; background:var(--amber); color:#fff; display:grid; place-items:center; box-shadow:0 12px 26px -8px rgba(232,143,33,.6); transition:transform .15s; }
+.media-card:hover .play{ transform:scale(1.07); }
+.media-card .ov{ position:absolute; inset:0; background:linear-gradient(180deg, rgba(5,23,51,.1), rgba(5,23,51,.78)); }
+.media-card .eyebrow{ color:var(--sky-light); position:relative; }
+.media-card h3{ font-family:var(--display); font-weight:500; font-size:clamp(26px,2.6vw,34px); line-height:1.08; margin-top:8px; position:relative; }
+
+/* contact */
+.contact-grid{ display:grid; grid-template-columns:1fr 1fr; gap:24px; align-items:stretch; }
+.contact-card{ padding:40px; }
+.contact-card h2{ font-family:var(--display); font-weight:500; font-size:clamp(30px,3.4vw,44px); line-height:1.04; margin:12px 0 14px; }
+.contact-card h2 em{ font-style:italic; color:var(--blue); }
+.contact-card > p{ color:var(--muted); font-size:16px; max-width:40ch; margin-bottom:22px; }
+.contact-list{ display:flex; flex-direction:column; gap:10px; margin-bottom:24px; }
+.contact-list li{ display:flex; align-items:center; gap:13px; background:var(--bg-soft); border-radius:12px; padding:14px 18px; font-size:14.5px; font-weight:600; }
+.contact-list svg{ width:19px; height:19px; color:var(--sky); flex:none; }
+.map{ position:relative; overflow:hidden; border-radius:var(--r-xl); min-height:360px; display:grid; place-items:center; background:
+  radial-gradient(70% 60% at 30% 20%, rgba(97,194,230,.25), transparent 60%), var(--blue-soft);
+  border:1px solid var(--border); color:var(--blue); font-family:var(--display); font-size:26px; }
+.map .dots{ position:absolute; inset:0; background-image:radial-gradient(rgba(19,76,146,.13) 1.2px,transparent 1.3px); background-size:22px 22px; }
+.map .pin{ position:relative; display:flex; flex-direction:column; align-items:center; gap:10px; }
+.map .pin svg{ width:46px; height:46px; }
+
+@media (max-width:1040px){
+  .hero .wrap{ grid-template-columns:1fr; gap:0; padding-block:48px 60px; }
+  .hero-media{ margin-top:42px; }
+  .quick{ grid-template-columns:1fr 1fr; }
+  .mass-grid,.ev-grid,.radio-grid,.contact-grid,.news-grid{ grid-template-columns:1fr; }
+  .grp-grid{ grid-template-columns:1fr; }
+  .sector-feat{ grid-template-columns:1fr; }
+  .sector-feat .media{ min-height:240px; }
+}
+@media (max-width:600px){
+  .quick{ grid-template-columns:1fr; }
+  .sacr-grid{ grid-template-columns:1fr; }
+  .hero-cards{ grid-template-columns:1fr; }
+  .ev-row{ grid-template-columns:auto 1fr; }
+  .hero-stats{ gap:22px; flex-wrap:wrap; }
+}
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" data-screen-label="Inicio">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="tag"><span class="d"></span> Parroquia de Ciudad Arce</span>
+      <h1>Una casa abierta para <em>caminar</em> en comunidad</h1>
+      <p class="lead">Inmaculada Concepción de María conecta la vida de la parroquia con cada familia: misa, radio, sectores, grupos, avisos y momentos de encuentro en un solo lugar.</p>
+      <div class="hero-cta">
+        <a href="horarios.html" class="btn btn-navy btn-lg">Ver horarios de misa</a>
+        <a href="radio.html" class="btn btn-amber btn-lg">Escuchar radio</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="n">8</div><div class="l">Sectores y ermitas</div></div>
+        <div><div class="n">12+</div><div class="l">Grupos y ministerios</div></div>
+        <div><div class="n">24/7</div><div class="l">Radio en línea</div></div>
+      </div>
+    </div>
+    <div class="hero-media reveal">
+      <div class="ph-wrap hero-photo">
+        <div class="ph-fill"></div>
+        <image-slot id="home-hero" shape="rounded" radius="0" placeholder="Suelta una foto de la comunidad"></image-slot>
+        <div class="ph-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 18l5-6 4 5 3-3 4 4M3 5h18v14H3z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+      <div class="hero-cards">
+        <a class="glass" href="eventos.html">
+          <span class="eyebrow">Próximo evento</span>
+          <h4>Vigilia de Pentecostés</h4>
+          <p>Sáb 24 de mayo · 6:00 p.m. · Ermita Las Cruces.</p>
+        </a>
+        <a class="glass" href="radio.html">
+          <span class="eyebrow"><span class="d"></span> En vivo ahora</span>
+          <h4>Radio parroquial</h4>
+          <span class="pb"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== QUICK ACTIONS ===================== -->
+<section class="section">
+  <div class="wrap">
+    <div class="quick">
+      <a class="card card-hover qa reveal" href="horarios.html">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+        <h3>Horarios de misa</h3>
+        <p>Misas, confesiones y sacramentos de la semana.</p>
+        <span class="go">Ver horarios <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+      <a class="card card-hover qa reveal" href="radio.html">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M16 8 7 11M5 11h2v7H5a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="17" cy="14.5" r="3.5" stroke="currentColor" stroke-width="1.7"/></svg></span>
+        <h3>Radio parroquial</h3>
+        <p>Escucha en vivo la voz de la comunidad.</p>
+        <span class="go">Escuchar <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+      <a class="card card-hover qa reveal" href="sectores.html">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="1.7"/></svg></span>
+        <h3>Sectores y ermitas</h3>
+        <p>Encuentra tu comunidad y sus actividades.</p>
+        <span class="go">Explorar <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+      <a class="card card-hover qa reveal" href="contacto.html">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M4 5h16v11H7l-3 3z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 9h8M8 12h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+        <h3>Contacto</h3>
+        <p>Ubicación, redes y WhatsApp oficial.</p>
+        <span class="go">Contactar <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== MASS & SACRAMENTS ===================== -->
+<section class="section section--soft" id="horarios">
+  <div class="wrap">
+    <div class="shead reveal">
+      <h2>Celebrar juntos <em>durante la semana</em></h2>
+      <p>Horarios y accesos pastorales visibles desde el primer recorrido, para resolver lo que la comunidad busca más seguido.</p>
+    </div>
+    <div class="mass-grid">
+      <div class="sched-card reveal">
+        <span class="eyebrow">Horarios de misa</span>
+        <h3 class="serif">Misas de la semana</h3>
+        <div class="sched-list">
+          <div class="sched-row"><span class="day">Lunes a viernes</span><span class="time">6:00 p.m.</span></div>
+          <div class="sched-row"><span class="day">Sábado</span><span class="time">5:00 p.m.</span></div>
+          <div class="sched-row"><span class="day">Domingo</span><span class="time">7:00 a.m. · 10:00 a.m. · 6:00 p.m.</span></div>
+        </div>
+        <a href="horarios.html" class="btn btn-primary" style="margin-top:22px">Ver todos los horarios y sacramentos</a>
+      </div>
+      <div class="sacr-grid reveal">
+        <div class="card card-hover sacr"><span class="bl">M</span><h4>Misa y sacramentos</h4><p>Información clara para participar y preparar celebraciones importantes.</p></div>
+        <div class="card card-hover sacr"><span class="bl">C</span><h4>Confesiones</h4><p>Sábados de 4:00 a 5:00 p.m. y por cita en la oficina parroquial.</p></div>
+        <div class="card card-hover sacr"><span class="bl">B</span><h4>Bautizos</h4><p>Preparación mensual. Inscríbete con anticipación en secretaría.</p></div>
+        <div class="card card-hover sacr"><span class="bl">✝</span><h4>Matrimonios</h4><p>Acompañamiento y trámites con el equipo de pastoral familiar.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== EVENTS ===================== -->
+<section class="section" id="eventos">
+  <div class="wrap">
+    <div class="shead reveal">
+      <h2>Próximas <em>actividades</em></h2>
+      <a href="eventos.html" class="link">Ver toda la agenda <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <div class="ev-grid">
+      <div class="card ev-list reveal">
+        <a class="ev-row" href="evento.html">
+          <span class="date-chip"><span class="d">24</span><span class="m">May</span></span>
+          <div><h4>Vigilia de Pentecostés</h4><p>6:00 p.m. · Ermita Las Cruces, Sector #8</p></div>
+          <span class="badge badge-amber">Vigilia</span>
+        </a>
+        <a class="ev-row" href="evento.html">
+          <span class="date-chip"><span class="d">29</span><span class="m">May</span></span>
+          <div><h4>Hora Santa comunitaria</h4><p>7:00 p.m. · Templo parroquial</p></div>
+          <span class="badge badge-blue">Oración</span>
+        </a>
+        <a class="ev-row" href="evento.html">
+          <span class="date-chip"><span class="d">02</span><span class="m">Jun</span></span>
+          <div><h4>Reunión de servidores</h4><p>5:00 p.m. · Salón parroquial</p></div>
+          <span class="badge badge-sky">Servicio</span>
+        </a>
+        <a class="ev-row" href="evento.html">
+          <span class="date-chip"><span class="d">08</span><span class="m">Jun</span></span>
+          <div><h4>Corpus Christi · Procesión</h4><p>9:00 a.m. · Desde el templo parroquial</p></div>
+          <span class="badge badge-amber">Solemnidad</span>
+        </a>
+      </div>
+      <div class="ev-feat reveal">
+        <div class="dots"></div>
+        <span class="eyebrow">Evento destacado</span>
+        <h3 class="serif">Una noche de oración para toda la comunidad</h3>
+        <p>Una vigilia que reúne familias, jóvenes y servidores para prepararnos como parroquia en misión.</p>
+        <a href="evento.html" class="btn btn-white">Ver detalles del evento</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FEATURED SECTOR ===================== -->
+<section class="section section--soft" id="sectores">
+  <div class="wrap">
+    <div class="shead reveal">
+      <h2>La parroquia vive en <em>cada sector</em></h2>
+      <a href="sectores.html" class="link">Ver todos los sectores <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <div class="sector-feat reveal">
+      <div class="ph-wrap media">
+        <div class="ph-fill"></div>
+        <image-slot id="home-sector" shape="rect" placeholder="Foto de la ermita / sector"></image-slot>
+        <div class="ph-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 18l5-6 4 5 3-3 4 4M3 5h18v14H3z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+      <div class="body">
+        <span class="eyebrow">Sector destacado</span>
+        <h3 class="serif">Sector #8 — Ermita Las Cruces</h3>
+        <p>Una comunidad activa con celebraciones, vigilias y actividades pastorales para las familias del sector. Conoce sus horarios, su capilla y a sus servidores.</p>
+        <div class="meta">
+          <span class="badge badge-blue">Misa: sábado 5:00 p.m.</span>
+          <span class="badge badge-sky">3 grupos activos</span>
+        </div>
+        <a href="sector.html" class="btn btn-primary" style="align-self:flex-start">Conocer este sector</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== RADIO ===================== -->
+<section class="section section--navy" id="radio">
+  <div class="wrap">
+    <div class="shead reveal">
+      <h2>Radio <em>parroquial</em></h2>
+      <p>Un canal de evangelización para escuchar en vivo, compartir avisos y acompañar la vida de la comunidad.</p>
+    </div>
+    <div class="radio-grid">
+      <div class="player reveal" id="player">
+        <span class="eyebrow">● Transmitiendo ahora</span>
+        <h3 class="serif">Evangelio del día</h3>
+        <p>Reflexión, música católica y mensajes para acompañar el día desde casa, el trabajo o el camino.</p>
+        <div class="eq" id="eq"><i style="height:40%"></i><i style="height:72%"></i><i style="height:95%"></i><i style="height:55%"></i><i style="height:82%"></i><i style="height:38%"></i><i style="height:64%"></i><i style="height:48%"></i><i style="height:76%"></i></div>
+        <div class="acts">
+          <button class="btn btn-amber" id="playBtn">▶ Escuchar en vivo</button>
+          <a href="radio.html" class="btn btn-white">Ver programación</a>
+        </div>
+      </div>
+      <div class="shows reveal">
+        <a class="show" href="radio.html"><div><h4>Una voz desde mi sector</h4><p>Historias y avisos comunitarios</p></div><span class="t">5:00 p.m.</span></a>
+        <a class="show" href="radio.html"><div><h4>Jóvenes con fe</h4><p>Reflexión y vida juvenil</p></div><span class="t">7:00 p.m.</span></a>
+        <a class="show" href="radio.html"><div><h4>Hora de alabanza</h4><p>Música católica y oración</p></div><span class="t">8:00 p.m.</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== GROUPS ===================== -->
+<section class="section" id="grupos">
+  <div class="wrap">
+    <div class="shead reveal">
+      <h2>Intégrate a la <em>vida parroquial</em></h2>
+      <a href="grupos.html" class="link">Ver todos los grupos <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <div class="grp-grid">
+      <a class="card card-hover grp reveal" href="grupo.html">
+        <div class="tp"><span class="badge badge-blue">Matrimonios</span></div>
+        <h3>Encuentros Conyugales</h3>
+        <p>Un espacio para fortalecer la vida matrimonial desde la fe y la comunidad.</p>
+        <div class="meta"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg> Viernes · 7:00 p.m.</div>
+      </a>
+      <a class="card card-hover grp reveal" href="grupo.html">
+        <div class="tp"><span class="badge badge-sky">Oración</span></div>
+        <h3>Renovación Carismática</h3>
+        <p>Encuentros de alabanza, predicación y comunidad para crecer en el Espíritu.</p>
+        <div class="meta"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg> Martes · 7:00 p.m.</div>
+      </a>
+      <a class="card card-hover grp reveal" href="grupo.html">
+        <div class="tp"><span class="badge badge-amber">Jóvenes</span></div>
+        <h3>Pastoral Juvenil</h3>
+        <p>Formación, servicio y misión para jóvenes de toda la parroquia.</p>
+        <div class="meta"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg> Sábado · 4:00 p.m.</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== NEWS + MULTIMEDIA ===================== -->
+<section class="section section--soft" id="noticias">
+  <div class="wrap">
+    <div class="news-grid">
+      <div class="reveal">
+        <div class="shead" style="display:block; margin-bottom:26px"><h2>Noticias y <em>formación</em></h2></div>
+        <div class="news-list">
+          <a class="card card-hover news-item" href="noticias.html">
+            <span class="badge badge-amber">Aviso</span>
+            <div><div class="dt">20 de mayo</div><h4>Cambio de horario por solemnidad</h4><p>Información oficial para la comunidad parroquial.</p></div>
+          </a>
+          <a class="card card-hover news-item" href="noticias.html">
+            <span class="badge badge-blue">Formación</span>
+            <div><div class="dt">18 de mayo</div><h4>Reflexión semanal del Evangelio</h4><p>Material breve para familias y comunidades.</p></div>
+          </a>
+          <a class="card card-hover news-item" href="noticias.html">
+            <span class="badge badge-sky">Comunidad</span>
+            <div><div class="dt">15 de mayo</div><h4>Crónica de la fiesta patronal</h4><p>Momentos y agradecimientos de toda la parroquia.</p></div>
+          </a>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="shead" style="display:block; margin-bottom:26px"><h2>Transmisiones y <em>multimedia</em></h2></div>
+        <a class="ph-wrap media-card" href="#">
+          <div class="ph-fill"></div>
+          <image-slot id="home-media" shape="rect" placeholder="Miniatura de transmisión"></image-slot>
+          <div class="ov"></div>
+          <span class="play"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+          <span class="eyebrow">YouTube · En vivo los domingos</span>
+          <h3 class="serif">Celebraciones, homilías y momentos especiales de la parroquia</h3>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section class="section" id="contacto">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="card contact-card reveal">
+        <span class="eyebrow">Contacto</span>
+        <h2>Estamos para <em>servirte</em></h2>
+        <p>Encuentra ubicación, redes oficiales y canales de comunicación de la parroquia.</p>
+        <ul class="contact-list">
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="1.8"/></svg> Templo parroquial · Ciudad Arce, La Libertad</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 4h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg> WhatsApp oficial para consultas pastorales</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="14" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="m4 8 8 5 8-5" stroke="currentColor" stroke-width="1.7"/></svg> Facebook y YouTube para transmisiones y avisos</li>
+        </ul>
+        <a href="contacto.html" class="btn btn-amber btn-lg">Contactar por WhatsApp</a>
+      </div>
+      <a class="map reveal" href="contacto.html">
+        <div class="dots"></div>
+        <span class="pin">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 22s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z" fill="var(--blue)"/><circle cx="12" cy="11" r="2.6" fill="#fff"/></svg>
+          Ver ubicación
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+
+<template id="__bundler_thumbnail">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#134C92"/><g transform="translate(50,52)" fill="#fff"><path d="M0-30-12-20v8c-5 2-9 5-9 5V30H0Z" opacity=".95"/><path d="M0-30 12-20v8c5 2 9 5 9 5V30H0Z" opacity=".72"/><path d="M0-34v10M-6-30h12" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></g></svg>
+</template>
+
+<script>window.PAGE='inicio';</script>
+<script src="image-slot.js"></script>
+<script src="partials.js"></script>
+<script>
+  const playBtn=document.getElementById('playBtn'), eq=document.getElementById('eq');
+  let playing=true;
+  playBtn.addEventListener('click',()=>{ playing=!playing; eq.classList.toggle('paused',!playing); playBtn.textContent=playing?'▶ Escuchar en vivo':'⏸ En pausa'; });
+</script>
+</body>
+</html>

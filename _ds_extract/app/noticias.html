@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Noticias y formación · Parroquia Ciudad Arce</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ds.css">
+<style>
+.lead-grid{ display:grid; grid-template-columns:1.4fr 1fr; gap:24px; margin-bottom:40px; }
+.lead-card{ position:relative; overflow:hidden; border-radius:var(--r-xl); min-height:380px; display:flex; flex-direction:column; justify-content:flex-end; padding:36px; color:#fff; box-shadow:var(--sh-md); }
+.lead-card .ov{ position:absolute; inset:0; background:linear-gradient(180deg,rgba(5,23,51,.1),rgba(5,23,51,.72)); }
+.lead-card .badge{ position:relative; align-self:flex-start; margin-bottom:14px; }
+.lead-card h2{ font-family:var(--display); font-weight:500; font-size:clamp(26px,2.8vw,36px); line-height:1.08; position:relative; }
+.lead-card p{ color:#D2E2F4; position:relative; margin-top:10px; font-size:15.5px; max-width:48ch; }
+.side-stack{ display:flex; flex-direction:column; gap:16px; }
+.mini-news{ display:grid; grid-template-columns:auto 1fr; gap:16px; align-items:center; padding:18px 20px; }
+.mini-news .badge{ align-self:flex-start; }
+.mini-news h4{ font-family:var(--display); font-weight:600; font-size:18px; line-height:1.1; }
+.mini-news .dt{ font-size:12.5px; color:var(--muted); font-weight:600; margin-bottom:5px; }
+.news-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+.ncard{ overflow:hidden; display:flex; flex-direction:column; }
+.ncard .media{ position:relative; height:160px; }
+.ncard .body{ padding:24px; display:flex; flex-direction:column; flex:1; }
+.ncard .dt{ font-size:12.5px; color:var(--muted); font-weight:600; margin:12px 0 7px; }
+.ncard h3{ font-family:var(--display); font-weight:600; font-size:21px; line-height:1.1; }
+.ncard p{ color:var(--muted); font-size:14px; line-height:1.5; margin-top:8px; }
+.ncard .go{ margin-top:auto; padding-top:16px; display:inline-flex; align-items:center; gap:6px; font-weight:700; color:var(--blue); font-size:14px; }
+.ncard .go svg{ width:15px; height:15px; transition:transform .15s; }
+.ncard:hover .go svg{ transform:translateX(3px); }
+.divider{ display:flex; align-items:center; gap:16px; margin:54px 0 30px; }
+.divider h2{ font-family:var(--display); font-weight:500; font-size:32px; white-space:nowrap; }
+.divider .ln{ flex:1; height:1px; background:var(--border); }
+@media(max-width:980px){ .lead-grid{ grid-template-columns:1fr; } .news-grid{ grid-template-columns:1fr 1fr; } }
+@media(max-width:600px){ .news-grid{ grid-template-columns:1fr; } .mini-news{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+
+<section class="page-hero" data-screen-label="Noticias">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">Inicio</a><span class="sep">/</span><span>Noticias y formación</span></div>
+    <h1>Noticias y <em>formación</em></h1>
+    <p class="lead">Avisos oficiales, crónicas de la comunidad y material de formación católica — ordenados para no depender solo de redes sociales.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="lead-grid">
+      <a class="ph-wrap lead-card reveal" href="#">
+        <div class="ph-fill"></div>
+        <image-slot id="news-lead" shape="rect" placeholder="Foto principal"></image-slot>
+        <div class="ov"></div>
+        <span class="badge badge-amber">Aviso oficial</span>
+        <h2 class="serif">Cambio de horario de misas por la solemnidad de Corpus Christi</h2>
+        <p>Conoce la programación especial del domingo 8 de junio y los horarios de la procesión.</p>
+      </a>
+      <div class="side-stack reveal">
+        <a class="card card-hover mini-news" href="#"><span class="badge badge-blue">Formación</span><div><div class="dt">18 de mayo</div><h4>Reflexión semanal del Evangelio</h4></div></a>
+        <a class="card card-hover mini-news" href="#"><span class="badge badge-sky">Comunidad</span><div><div class="dt">15 de mayo</div><h4>Crónica de la fiesta patronal</h4></div></a>
+        <a class="card card-hover mini-news" href="#"><span class="badge badge-amber">Aviso</span><div><div class="dt">12 de mayo</div><h4>Inscripciones abiertas para catequesis</h4></div></a>
+        <a class="card card-hover mini-news" href="#"><span class="badge badge-blue">Formación</span><div><div class="dt">9 de mayo</div><h4>Guía para rezar en familia</h4></div></a>
+      </div>
+    </div>
+
+    <div class="divider reveal"><h2 class="serif">Formación católica</h2><span class="ln"></span></div>
+    <div class="news-grid">
+      <a class="card card-hover ncard reveal" href="#">
+        <div class="ph-wrap media"><div class="ph-fill"></div><image-slot id="f1" shape="rect" placeholder="Imagen"></image-slot></div>
+        <div class="body"><span class="badge badge-blue" style="align-self:flex-start">Para jóvenes</span><div class="dt">Serie · 4 episodios</div><h3>Vivir la fe en lo cotidiano</h3><p>Una serie breve para descubrir cómo seguir a Jesús en la vida diaria.</p><span class="go">Leer más <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      </a>
+      <a class="card card-hover ncard reveal" href="#">
+        <div class="ph-wrap media"><div class="ph-fill"></div><image-slot id="f2" shape="rect" placeholder="Imagen"></image-slot></div>
+        <div class="body"><span class="badge badge-sky" style="align-self:flex-start">Familias</span><div class="dt">Recurso descargable</div><h3>Rezar el rosario en familia</h3><p>Guía sencilla para acompañar la oración en casa, paso a paso.</p><span class="go">Leer más <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      </a>
+      <a class="card card-hover ncard reveal" href="#">
+        <div class="ph-wrap media"><div class="ph-fill"></div><image-slot id="f3" shape="rect" placeholder="Imagen"></image-slot></div>
+        <div class="body"><span class="badge badge-amber" style="align-self:flex-start">Servidores</span><div class="dt">Formación pastoral</div><h3>Servir con alegría</h3><p>Claves para los servidores y coordinadores de la parroquia.</p><span class="go">Leer más <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script>window.PAGE='noticias';</script>
+<script src="image-slot.js"></script>
+<script src="partials.js"></script>
+</body>
+</html>
