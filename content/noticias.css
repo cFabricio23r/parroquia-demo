@@ -1,0 +1,26 @@
+.lead-grid{ display:grid; grid-template-columns:1.4fr 1fr; gap:24px; margin-bottom:40px; }
+.lead-card{ position:relative; overflow:hidden; border-radius:var(--r-xl); min-height:380px; display:flex; flex-direction:column; justify-content:flex-end; padding:36px; color:#fff; box-shadow:var(--sh-md); }
+.lead-card .ov{ position:absolute; inset:0; background:linear-gradient(180deg,rgba(5,23,51,.1),rgba(5,23,51,.72)); }
+.lead-card .badge{ position:relative; align-self:flex-start; margin-bottom:14px; }
+.lead-card h2{ font-family:var(--display); font-weight:500; font-size:clamp(26px,2.8vw,36px); line-height:1.08; position:relative; }
+.lead-card p{ color:#D2E2F4; position:relative; margin-top:10px; font-size:15.5px; max-width:48ch; }
+.side-stack{ display:flex; flex-direction:column; gap:16px; }
+.mini-news{ display:grid; grid-template-columns:auto 1fr; gap:16px; align-items:center; padding:18px 20px; }
+.mini-news .badge{ align-self:flex-start; }
+.mini-news h4{ font-family:var(--display); font-weight:600; font-size:18px; line-height:1.1; }
+.mini-news .dt{ font-size:12.5px; color:var(--muted); font-weight:600; margin-bottom:5px; }
+.news-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+.ncard{ overflow:hidden; display:flex; flex-direction:column; }
+.ncard .media{ position:relative; height:160px; }
+.ncard .body{ padding:24px; display:flex; flex-direction:column; flex:1; }
+.ncard .dt{ font-size:12.5px; color:var(--muted); font-weight:600; margin:12px 0 7px; }
+.ncard h3{ font-family:var(--display); font-weight:600; font-size:21px; line-height:1.1; }
+.ncard p{ color:var(--muted); font-size:14px; line-height:1.5; margin-top:8px; }
+.ncard .go{ margin-top:auto; padding-top:16px; display:inline-flex; align-items:center; gap:6px; font-weight:700; color:var(--blue); font-size:14px; }
+.ncard .go svg{ width:15px; height:15px; transition:transform .15s; }
+.ncard:hover .go svg{ transform:translateX(3px); }
+.divider{ display:flex; align-items:center; gap:16px; margin:54px 0 30px; }
+.divider h2{ font-family:var(--display); font-weight:500; font-size:32px; white-space:nowrap; }
+.divider .ln{ flex:1; height:1px; background:var(--border); }
+@media(max-width:980px){ .lead-grid{ grid-template-columns:1fr; } .news-grid{ grid-template-columns:1fr 1fr; } }
+@media(max-width:600px){ .news-grid{ grid-template-columns:1fr; } .mini-news{ grid-template-columns:1fr; } }

@@ -1,0 +1,13 @@
+.chips{ display:flex; gap:9px; flex-wrap:wrap; margin-bottom:32px; }
+.grp-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+.grp-card{ padding:28px; display:flex; flex-direction:column; }
+.grp-card h3{ font-family:var(--display); font-weight:600; font-size:23px; line-height:1.06; margin:14px 0 8px; }
+.grp-card p{ color:var(--muted); font-size:14.5px; line-height:1.5; }
+.grp-card .meta{ display:flex; flex-direction:column; gap:8px; margin:18px 0; }
+.grp-card .meta div{ display:flex; align-items:center; gap:9px; color:#3A4A60; font-size:14px; font-weight:600; }
+.grp-card .meta svg{ width:16px; height:16px; color:var(--sky); flex:none; }
+.grp-card .go{ margin-top:auto; display:inline-flex; align-items:center; gap:6px; font-weight:700; color:var(--blue); font-size:14.5px; }
+.grp-card .go svg{ width:16px; height:16px; transition:transform .15s; }
+.grp-card:hover .go svg{ transform:translateX(3px); }
+@media(max-width:980px){ .grp-grid{ grid-template-columns:1fr 1fr; } }
+@media(max-width:600px){ .grp-grid{ grid-template-columns:1fr; } }

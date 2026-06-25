@@ -1,0 +1,29 @@
+.c-grid{ display:grid; grid-template-columns:1fr 1.1fr; gap:40px; align-items:start; }
+.channels{ display:flex; flex-direction:column; gap:14px; }
+.channel{ display:flex; align-items:center; gap:16px; padding:20px 22px; }
+.channel .ic{ width:50px; height:50px; border-radius:13px; display:grid; place-items:center; color:#fff; flex:none; }
+.channel h4{ font-family:var(--display); font-weight:600; font-size:19px; }
+.channel p{ color:var(--muted); font-size:14px; }
+.channel .go{ margin-left:auto; color:var(--blue); }
+.channel .go svg{ width:20px; height:20px; }
+.hours{ padding:26px; margin-top:18px; }
+.hours h4{ font-family:var(--display); font-weight:600; font-size:20px; margin-bottom:14px; }
+.hours .row{ display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--line-soft); font-size:14.5px; }
+.hours .row:last-child{ border:none; }
+.hours .row b{ color:var(--blue); }
+.form-card{ padding:36px; }
+.form-card h2{ font-family:var(--display); font-weight:500; font-size:32px; margin-bottom:8px; }
+.form-card > p{ color:var(--muted); font-size:15.5px; margin-bottom:24px; }
+.field{ margin-bottom:18px; }
+.field label{ display:block; font-size:13.5px; font-weight:700; margin-bottom:7px; }
+.field input, .field select, .field textarea{ width:100%; font:inherit; padding:14px 16px; border:1.5px solid var(--border); border-radius:12px; background:var(--bg-soft); color:var(--text); outline:none; transition:border-color .15s, background .15s; }
+.field input:focus, .field select:focus, .field textarea:focus{ border-color:var(--sky); background:#fff; }
+.field textarea{ resize:vertical; min-height:120px; }
+.two{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.note{ font-size:12.5px; color:var(--muted); margin-top:6px; }
+.map-full{ position:relative; overflow:hidden; border-radius:var(--r-xl); height:300px; margin-top:24px; display:grid; place-items:center; background:radial-gradient(70% 60% at 30% 20%, rgba(97,194,230,.25), transparent 60%), var(--blue-soft); border:1px solid var(--border); color:var(--blue); font-family:var(--display); }
+.map-full .dots{ position:absolute; inset:0; background-image:radial-gradient(rgba(19,76,146,.13) 1.2px,transparent 1.3px); background-size:22px 22px; }
+.map-full .pin{ position:relative; display:flex; flex-direction:column; align-items:center; gap:8px; font-size:20px; }
+.map-full .pin svg{ width:42px; height:42px; }
+@media(max-width:1040px){ .c-grid{ grid-template-columns:1fr; } }
+@media(max-width:560px){ .two{ grid-template-columns:1fr; } }
